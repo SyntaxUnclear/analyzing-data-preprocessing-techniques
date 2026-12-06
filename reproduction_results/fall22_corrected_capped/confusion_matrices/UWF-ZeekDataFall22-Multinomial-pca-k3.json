@@ -1,0 +1,129 @@
+{
+  "identity": {
+    "dataset": "UWF-ZeekDataFall22",
+    "task": "Multinomial",
+    "task_kind": "multinomial",
+    "method": "corrected",
+    "profile": "development",
+    "preprocessing": "pca",
+    "k": 3,
+    "engine": "spark",
+    "execution_mode": "local-spark",
+    "accelerator": "cpu",
+    "distributed": false
+  },
+  "label_mapping": {
+    "none": 0.0,
+    "Reconnaissance": 1.0,
+    "Discovery": 2.0,
+    "Defense Evasion": 3.0,
+    "Privilege Escalation": 4.0,
+    "Resource Development": 5.0
+  },
+  "matrix": [
+    [
+      29799,
+      62,
+      16,
+      0,
+      0,
+      213
+    ],
+    [
+      591,
+      12348,
+      2584,
+      0,
+      0,
+      2
+    ],
+    [
+      1,
+      1,
+      4995,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      952,
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      952,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      14,
+      19,
+      0,
+      0,
+      29826
+    ]
+  ],
+  "per_class": [
+    {
+      "label": 0.0,
+      "precision": 0.9804882863911556,
+      "recall": 0.9903290129611166,
+      "f1": 0.9853840812142456,
+      "fpr": 0.011340817380328558,
+      "support": 30090,
+      "predicted_support": 30392
+    },
+    {
+      "label": 1.0,
+      "precision": 0.8617489008304836,
+      "recall": 0.7953623188405797,
+      "f1": 0.8272258323842702,
+      "fpr": 0.029631734825141354,
+      "support": 15525,
+      "predicted_support": 14329
+    },
+    {
+      "label": 2.0,
+      "precision": 0.6559422193040052,
+      "recall": 0.9995997598559135,
+      "f1": 0.792102759276879,
+      "fpr": 0.03385800315318808,
+      "support": 4997,
+      "predicted_support": 7615
+    },
+    {
+      "label": 3.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0,
+      "support": 954,
+      "predicted_support": 0
+    },
+    {
+      "label": 4.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0,
+      "support": 953,
+      "predicted_support": 0
+    },
+    {
+      "label": 5.0,
+      "precision": 0.9927770196052325,
+      "recall": 0.998861352980576,
+      "f1": 0.9958098926597999,
+      "fpr": 0.004131838001485177,
+      "support": 29860,
+      "predicted_support": 30043
+    }
+  ]
+}

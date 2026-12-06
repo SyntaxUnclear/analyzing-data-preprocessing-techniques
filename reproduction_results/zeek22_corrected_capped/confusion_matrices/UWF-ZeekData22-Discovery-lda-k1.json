@@ -1,0 +1,49 @@
+{
+  "identity": {
+    "dataset": "UWF-ZeekData22",
+    "task": "Discovery",
+    "task_kind": "binary",
+    "method": "corrected",
+    "profile": "development",
+    "preprocessing": "lda",
+    "k": 1,
+    "engine": "scikit-learn-svd",
+    "execution_mode": "local-spark",
+    "accelerator": "cpu",
+    "distributed": false
+  },
+  "label_mapping": {
+    "none": 0.0,
+    "Discovery": 1.0
+  },
+  "matrix": [
+    [
+      30073,
+      11
+    ],
+    [
+      1,
+      630
+    ]
+  ],
+  "per_class": [
+    {
+      "label": 0.0,
+      "precision": 0.9999667486865731,
+      "recall": 0.9996343571333599,
+      "f1": 0.9998005252834202,
+      "fpr": 0.001584786053882726,
+      "support": 30084,
+      "predicted_support": 30074
+    },
+    {
+      "label": 1.0,
+      "precision": 0.982839313572543,
+      "recall": 0.9984152139461173,
+      "f1": 0.9905660377358491,
+      "fpr": 0.00036564286664007444,
+      "support": 631,
+      "predicted_support": 641
+    }
+  ]
+}

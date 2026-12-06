@@ -1,0 +1,66 @@
+{
+  "identity": {
+    "dataset": "UWF-ZeekData22",
+    "task": "Multinomial",
+    "task_kind": "multinomial",
+    "method": "paper-compatible",
+    "profile": "development",
+    "preprocessing": "pca",
+    "k": 10,
+    "engine": "spark",
+    "execution_mode": "local-spark",
+    "accelerator": "cpu",
+    "distributed": false
+  },
+  "label_mapping": {
+    "none": 0.0,
+    "Reconnaissance": 1.0,
+    "Discovery": 2.0
+  },
+  "matrix": [
+    [
+      29961,
+      199,
+      8
+    ],
+    [
+      238,
+      29808,
+      0
+    ],
+    [
+      27,
+      596,
+      12
+    ]
+  ],
+  "per_class": [
+    {
+      "label": 0.0,
+      "precision": 0.9912327135578641,
+      "recall": 0.9931384248210023,
+      "f1": 0.9921846541047123,
+      "fpr": 0.008637267364166748,
+      "support": 30168,
+      "predicted_support": 30226
+    },
+    {
+      "label": 1.0,
+      "precision": 0.9740221546907166,
+      "recall": 0.9920788124875192,
+      "f1": 0.9829675674784416,
+      "fpr": 0.02580917443106191,
+      "support": 30046,
+      "predicted_support": 30603
+    },
+    {
+      "label": 2.0,
+      "precision": 0.6,
+      "recall": 0.01889763779527559,
+      "f1": 0.0366412213740458,
+      "fpr": 0.00013285946789783106,
+      "support": 635,
+      "predicted_support": 20
+    }
+  ]
+}

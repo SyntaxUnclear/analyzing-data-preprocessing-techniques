@@ -1,0 +1,49 @@
+{
+  "identity": {
+    "dataset": "UWF-ZeekDataFall22",
+    "task": "Resource_Development",
+    "task_kind": "binary",
+    "method": "paper-compatible",
+    "profile": "development",
+    "preprocessing": "pca",
+    "k": 2,
+    "engine": "spark",
+    "execution_mode": "local-spark",
+    "accelerator": "cpu",
+    "distributed": false
+  },
+  "label_mapping": {
+    "none": 0.0,
+    "Resource Development": 1.0
+  },
+  "matrix": [
+    [
+      30158,
+      10
+    ],
+    [
+      35,
+      29999
+    ]
+  ],
+  "per_class": [
+    {
+      "label": 0.0,
+      "precision": 0.9988407909118008,
+      "recall": 0.9996685229382126,
+      "f1": 0.9992544855121684,
+      "fpr": 0.0011653459412665646,
+      "support": 30168,
+      "predicted_support": 30193
+    },
+    {
+      "label": 1.0,
+      "precision": 0.9996667666366756,
+      "recall": 0.9988346540587334,
+      "f1": 0.9992505371150675,
+      "fpr": 0.00033147706178732433,
+      "support": 30034,
+      "predicted_support": 30009
+    }
+  ]
+}

@@ -32,6 +32,7 @@ Download every URL listed in `data/uwf_urls.txt` with GNU Wget:
 wget --continue \
   --input-file=data/uwf_urls.txt \
   --directory-prefix=data/raw \
+  --force-directories \
   --no-host-directories \
   --cut-dirs=1
 ```
