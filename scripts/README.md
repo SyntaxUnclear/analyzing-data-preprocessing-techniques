@@ -11,6 +11,9 @@ bash scripts/run.sh dev-paper   # paper-compatible protocol, warm-up + 3 timed f
 bash scripts/run.sh full-fall22 # every UWF-ZeekDataFall22 row, paper-compatible protocol
 ```
 
+`python scripts/timestamp_check.py` (inside the project environment) lists which weeks hold
+benign and attack traffic and tests a linear SVM with and without the timestamp.
+
 Notes from the 2026-12-05 run:
 
 - **Memory.** WSL defaults to half the machine's RAM. A timed run was killed by the

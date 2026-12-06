@@ -59,12 +59,21 @@ because it duplicates Table 8.
    with ID and IP columns dropped and transforms fitted on training data only.
    ZeekData22 multinomial with PCA k = 5 drops to 45.86%.
 
+7. **The timestamp alone separates benign from attack traffic.** In both datasets all
+   benign records come before all attack records (a 24-day gap in UWF-ZeekData22, a
+   234-day gap in UWF-ZeekDataFall22), and no weekly file contains both. The paper keeps
+   `ts` and `datetime` as features. A scikit-learn linear SVM given only the timestamp
+   scores 100.00% on all seven binary tasks; with the timestamp removed it scores 96.44%
+   to 99.93%. Rerun with `python scripts/timestamp_check.py` (a diagnostic on up to
+   100,000 rows per class, not a Spark run).
+
 ## Limits
 
 - CPU only. The paper's GPU and Hadoop/MapReduce timings are not reproduced.
 - ZeekData22 uses our own 100,000-rows-per-class sample; the paper never published
   which rows it kept.
-- One seed. Timestamps are part of both feature sets and were not ablated.
+- One seed. The Spark runs keep the timestamp features, as the paper does; only the
+  scikit-learn diagnostic removes them.
 - `manifest_slim.json` omits the per-column string index label lists (the full
   manifests are up to 143 MB).
 
