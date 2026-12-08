@@ -1,0 +1,273 @@
+{
+  "dataset": "UWF-ZeekData22",
+  "source_manifest": "https://github.com/kaitlinalbey/analyzing-data-preprocessing-techniques/blob/Replication/data/uwf_urls_2022.txt",
+  "manifest_commit": "994fc28216b683969a72af9a195dec32c00a93b9",
+  "files": [
+    {
+      "url": "https://datasets.uwf.edu/data/UWF-ZeekData22/parquet/2021-12-12%20-%202021-12-19/part-00000-7c2e9adb-5430-4792-a42b-10ff5bbd46e8-c000.snappy.parquet",
+      "name": "part-00000-7c2e9adb-5430-4792-a42b-10ff5bbd46e8-c000.snappy.parquet",
+      "bytes": 25872433,
+      "sha256": "a4158d14b8bca292a4a68e7171e5e1505f4170e83a5abf6d400fb6f439bc3b3d",
+      "rows": 428724
+    },
+    {
+      "url": "https://datasets.uwf.edu/data/UWF-ZeekData22/parquet/2021-12-19%20-%202021-12-26/part-00000-3f86626a-1225-47f9-a5a2-0170b737e404-c000.snappy.parquet",
+      "name": "part-00000-3f86626a-1225-47f9-a5a2-0170b737e404-c000.snappy.parquet",
+      "bytes": 109771100,
+      "sha256": "58649166d828161d860ff5ef2c2370e0e4bc63a8b5855c5a8faea4d3ca4c8f0a",
+      "rows": 1757069
+    },
+    {
+      "url": "https://datasets.uwf.edu/data/UWF-ZeekData22/parquet/2021-12-26%20-%202022-01-02/part-00000-b1a9fc13-8068-4a5d-91b2-871438709e81-c000.snappy.parquet",
+      "name": "part-00000-b1a9fc13-8068-4a5d-91b2-871438709e81-c000.snappy.parquet",
+      "bytes": 109929897,
+      "sha256": "01e0d8da0ec7a5bee0ddd33a653cf61a75d4ddaac6de2212aaff6237f7f7f235",
+      "rows": 1757998
+    },
+    {
+      "url": "https://datasets.uwf.edu/data/UWF-ZeekData22/parquet/2022-01-02%20-%202022-01-09/part-00000-26e9208e-7819-451b-b23f-2e47f6d1e834-c000.snappy.parquet",
+      "name": "part-00000-26e9208e-7819-451b-b23f-2e47f6d1e834-c000.snappy.parquet",
+      "bytes": 145347005,
+      "sha256": "ce3f7e94cc4c41ea62d8faf5f6e30ed94443217b1d0a45961928f1628a8e0acd",
+      "rows": 2403853
+    },
+    {
+      "url": "https://datasets.uwf.edu/data/UWF-ZeekData22/parquet/2022-01-09%20-%202022-01-16/part-00000-36240b61-b84f-4164-a873-d7973e652780-c000.snappy.parquet",
+      "name": "part-00000-36240b61-b84f-4164-a873-d7973e652780-c000.snappy.parquet",
+      "bytes": 150286656,
+      "sha256": "91082b85e6be170e5bbd37f23c40c6c992a3c2d098f78a638d5cf604f9370fde",
+      "rows": 2579855
+    },
+    {
+      "url": "https://datasets.uwf.edu/data/UWF-ZeekData22/parquet/2022-01-16%20-%202022-01-23/part-00000-cbf26680-106d-40e7-8278-60520afdbb0e-c000.snappy.parquet",
+      "name": "part-00000-cbf26680-106d-40e7-8278-60520afdbb0e-c000.snappy.parquet",
+      "bytes": 20598337,
+      "sha256": "6de61f650ba2caa1eee77a5ad80afb3a664e922b8d090bc084d0543fc6bb6172",
+      "rows": 354100
+    },
+    {
+      "url": "https://datasets.uwf.edu/data/UWF-ZeekData22/parquet/2022-02-06%20-%202022-02-13/part-00000-df678a79-4a73-452b-8e72-d624b2732f17-c000.snappy.parquet",
+      "name": "part-00000-df678a79-4a73-452b-8e72-d624b2732f17-c000.snappy.parquet",
+      "bytes": 7013316,
+      "sha256": "5e5dcd03421f0f28fa256e83e4dc75d45bac1c916d2aab833b7c7b5ab1cc5486",
+      "rows": 9280806
+    },
+    {
+      "url": "https://datasets.uwf.edu/data/UWF-ZeekData22/parquet/2022-02-13%20-%202022-02-20/part-00000-1da06990-329c-4e38-913a-0f0aa39b388d-c000.snappy.parquet",
+      "name": "part-00000-1da06990-329c-4e38-913a-0f0aa39b388d-c000.snappy.parquet",
+      "bytes": 12257,
+      "sha256": "d663268b166ce85345e2520b173263ea619e3a3ef2ee1488e787790d147cdddb",
+      "rows": 63
+    }
+  ],
+  "raw_rows": 18562468,
+  "raw_label_counts": {
+    "Initial Access": 1,
+    "Credential Access": 31,
+    "Persistence": 1,
+    "none": 9281599,
+    "Defense Evasion": 1,
+    "Privilege Escalation": 13,
+    "Exfiltration": 7,
+    "Lateral Movement": 4,
+    "Reconnaissance": 9278722,
+    "Resource Development": 3,
+    "Discovery": 2086
+  },
+  "uid_audit": {
+    "unique_nonnull_uid": 4851819,
+    "rows_with_valid_uid_ts_label": 18562468,
+    "conflicting_timestamp_uids": 0,
+    "conflicting_label_uids": 8,
+    "excluded_conflicting_uids": 8,
+    "clean_unique_uids": 4851811
+  },
+  "clean_label_counts": {
+    "Credential Access": 27,
+    "none": 4813440,
+    "Discovery": 2086,
+    "Reconnaissance": 36247,
+    "Lateral Movement": 3,
+    "Resource Development": 3,
+    "Privilege Escalation": 5
+  },
+  "eligible_counts": [
+    {
+      "split": "test",
+      "label": "Credential Access",
+      "n": 27
+    },
+    {
+      "split": "test",
+      "label": "Discovery",
+      "n": 2086
+    },
+    {
+      "split": "test",
+      "label": "Lateral Movement",
+      "n": 3
+    },
+    {
+      "split": "test",
+      "label": "Privilege Escalation",
+      "n": 5
+    },
+    {
+      "split": "test",
+      "label": "Reconnaissance",
+      "n": 36247
+    },
+    {
+      "split": "test",
+      "label": "Resource Development",
+      "n": 3
+    },
+    {
+      "split": "test",
+      "label": "none",
+      "n": 611332
+    },
+    {
+      "split": "train",
+      "label": "none",
+      "n": 3820921
+    },
+    {
+      "split": "validation",
+      "label": "none",
+      "n": 381187
+    }
+  ],
+  "sample_counts": {
+    "train": {
+      "none": 10000
+    },
+    "validation": {
+      "none": 5000
+    },
+    "test": {
+      "none": 10000,
+      "Reconnaissance": 10000,
+      "Discovery": 2086,
+      "Credential Access": 27,
+      "Privilege Escalation": 5,
+      "Lateral Movement": 3,
+      "Resource Development": 3
+    }
+  },
+  "dates": {
+    "train": [
+      "2021-12-17 13:07:20.880417109+00:00",
+      "2022-01-11 23:55:18.386696100+00:00"
+    ],
+    "validation": [
+      "2022-01-12 00:00:51.134865046+00:00",
+      "2022-01-13 23:59:08.522321939+00:00"
+    ],
+    "test_benign": [
+      "2022-01-14 00:00:09.019052029+00:00",
+      "2022-01-17 04:59:19.551595926+00:00"
+    ],
+    "test_attack": [
+      "2022-02-10 03:59:00.018899918+00:00",
+      "2022-02-19 19:16:36.163731098+00:00"
+    ]
+  },
+  "cutoffs_utc": [
+    "2022-01-12",
+    "2022-01-14"
+  ],
+  "feature_count": 22,
+  "preprocess_seconds": 0.21125598300000092,
+  "sklearn": "1.8.0",
+  "duckdb": "2.0.1",
+  "seed": 42,
+  "models": {
+    "OC-SVM": {
+      "threshold": 0.000297365432551544,
+      "validation_fpr": 0.0466,
+      "accuracy": 0.967230157295245,
+      "precision": 0.9630351775123893,
+      "recall": 0.9777301220719234,
+      "f1": 0.9703270167396554,
+      "auroc": 0.9913517156054106,
+      "average_precision": 0.9914214823387886,
+      "fpr": 0.0455,
+      "tn": 9545,
+      "fp": 455,
+      "fn": 270,
+      "tp": 11854,
+      "recall_by_tactic": {
+        "Credential Access": {
+          "support": 27,
+          "recall": 1.0
+        },
+        "Discovery": {
+          "support": 2086,
+          "recall": 1.0
+        },
+        "Lateral Movement": {
+          "support": 3,
+          "recall": 1.0
+        },
+        "Privilege Escalation": {
+          "support": 5,
+          "recall": 1.0
+        },
+        "Reconnaissance": {
+          "support": 10000,
+          "recall": 0.973
+        },
+        "Resource Development": {
+          "support": 3,
+          "recall": 1.0
+        }
+      },
+      "fit_seconds": 0.2131991950000156,
+      "score_seconds": 0.42029080700001487
+    },
+    "Autoencoder": {
+      "threshold": 0.01732076708980787,
+      "validation_fpr": 0.05,
+      "accuracy": 0.9644277707467004,
+      "precision": 0.9589506922516395,
+      "recall": 0.976905311778291,
+      "f1": 0.9678447395301328,
+      "auroc": 0.9948100791817882,
+      "average_precision": 0.9949624644313593,
+      "fpr": 0.0507,
+      "tn": 9493,
+      "fp": 507,
+      "fn": 280,
+      "tp": 11844,
+      "recall_by_tactic": {
+        "Credential Access": {
+          "support": 27,
+          "recall": 1.0
+        },
+        "Discovery": {
+          "support": 2086,
+          "recall": 1.0
+        },
+        "Lateral Movement": {
+          "support": 3,
+          "recall": 1.0
+        },
+        "Privilege Escalation": {
+          "support": 5,
+          "recall": 1.0
+        },
+        "Reconnaissance": {
+          "support": 10000,
+          "recall": 0.972
+        },
+        "Resource Development": {
+          "support": 3,
+          "recall": 1.0
+        }
+      },
+      "fit_seconds": 0.4606003840000312,
+      "score_seconds": 0.01139055599992389
+    }
+  }
+}

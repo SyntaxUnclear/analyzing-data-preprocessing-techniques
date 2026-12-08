@@ -1,0 +1,355 @@
+{
+  "dataset": "UWF-ZeekDataFall22",
+  "source_manifest": "https://github.com/kaitlinalbey/analyzing-data-preprocessing-techniques/blob/Replication/data/uwf_urls_2022.txt",
+  "manifest_commit": "994fc28216b683969a72af9a195dec32c00a93b9",
+  "files": [
+    {
+      "url": "https://datasets.uwf.edu/data/UWF-ZeekDataFall22/parquet/2021-12-12%20-%202021-12-19/part-00000-d512890f-d1e9-49d5-a136-f87f0183cb4d-c000.snappy.parquet",
+      "name": "part-00000-d512890f-d1e9-49d5-a136-f87f0183cb4d-c000.snappy.parquet",
+      "bytes": 1415673,
+      "sha256": "d05f33c87a4f66f24ea8216f33ceb0bf2e47324a15cd5763de85f6d1dd61b3ff",
+      "rows": 20745
+    },
+    {
+      "url": "https://datasets.uwf.edu/data/UWF-ZeekDataFall22/parquet/2021-12-19%20-%202021-12-26/part-00000-d28b031b-bff1-4e16-853a-9b7d896627e7-c000.snappy.parquet",
+      "name": "part-00000-d28b031b-bff1-4e16-853a-9b7d896627e7-c000.snappy.parquet",
+      "bytes": 6217059,
+      "sha256": "da251e027b535e643a602c221693c68ff8c38b1139c0e119a2397cb277907878",
+      "rows": 97807
+    },
+    {
+      "url": "https://datasets.uwf.edu/data/UWF-ZeekDataFall22/parquet/2021-12-26%20-%202022-01-02/part-00000-94d13437-ae00-4a8c-9f38-edd0196cfdee-c000.snappy.parquet",
+      "name": "part-00000-94d13437-ae00-4a8c-9f38-edd0196cfdee-c000.snappy.parquet",
+      "bytes": 6256209,
+      "sha256": "18eda10d9ee3816380d448b86c440d55dc337ff4df5d8ac568cf7173ae61af60",
+      "rows": 98290
+    },
+    {
+      "url": "https://datasets.uwf.edu/data/UWF-ZeekDataFall22/parquet/2022-01-02%20-%202022-01-09/part-00000-745e350a-da9e-4619-bd52-8cc23bb41ad5-c000.snappy.parquet",
+      "name": "part-00000-745e350a-da9e-4619-bd52-8cc23bb41ad5-c000.snappy.parquet",
+      "bytes": 9565381,
+      "sha256": "12d79987c631e9a5f54ca786cbaa77ae71d6c4e6e29153962a815fb816f6ad47",
+      "rows": 133497
+    },
+    {
+      "url": "https://datasets.uwf.edu/data/UWF-ZeekDataFall22/parquet/2022-08-28%20-%202022-09-04/part-00000-9a46dd05-4b06-4a39-a45b-5c8460b6c37b-c000.snappy.parquet",
+      "name": "part-00000-9a46dd05-4b06-4a39-a45b-5c8460b6c37b-c000.snappy.parquet",
+      "bytes": 2456553,
+      "sha256": "1c3a244a9ba247bb44693debf406459a2f59cc10135adfedef75421fe5e6a915",
+      "rows": 47227
+    },
+    {
+      "url": "https://datasets.uwf.edu/data/UWF-ZeekDataFall22/parquet/2022-09-04%20-%202022-09-11/part-00000-ea53b0e8-d346-44e3-9a87-1f60ac35c610-c000.snappy.parquet",
+      "name": "part-00000-ea53b0e8-d346-44e3-9a87-1f60ac35c610-c000.snappy.parquet",
+      "bytes": 89702,
+      "sha256": "c583e77ffad0980f44bb56ae76e508ea1890cb080a0c5d1c1172f66135ed6c24",
+      "rows": 1762
+    },
+    {
+      "url": "https://datasets.uwf.edu/data/UWF-ZeekDataFall22/parquet/2022-09-11%20-%202022-09-18/part-00000-f9afaec0-242e-41e7-906d-a42681515d75-c000.snappy.parquet",
+      "name": "part-00000-f9afaec0-242e-41e7-906d-a42681515d75-c000.snappy.parquet",
+      "bytes": 1065873,
+      "sha256": "a4d475844d4ceeb63cc49e873e88de5f6fb3c6112dffe7946c574844b4d22eb8",
+      "rows": 16871
+    },
+    {
+      "url": "https://datasets.uwf.edu/data/UWF-ZeekDataFall22/parquet/2022-09-18%20-%202022-09-25/part-00000-9ac876be-c07d-4a18-878d-959efa26f484-c000.snappy.parquet",
+      "name": "part-00000-9ac876be-c07d-4a18-878d-959efa26f484-c000.snappy.parquet",
+      "bytes": 17747459,
+      "sha256": "479cbe60a948beccc9514f23b4b3fa1b05b82c4faf1c5f15b49158e7639c51ce",
+      "rows": 284004
+    },
+    {
+      "url": "https://datasets.uwf.edu/data/UWF-ZeekDataFall22/parquet/2022-09-25%20-%202022-10-02/part-00000-be6d0798-554d-4c7a-9fef-d4c07aa0ce19-c000.snappy.parquet",
+      "name": "part-00000-be6d0798-554d-4c7a-9fef-d4c07aa0ce19-c000.snappy.parquet",
+      "bytes": 13266,
+      "sha256": "170e9d825a90500e8bc18109162c54dd0472cd2741820df26108330ad1bb3969",
+      "rows": 66
+    },
+    {
+      "url": "https://datasets.uwf.edu/data/UWF-ZeekDataFall22/parquet/2022-10-02%20-%202022-10-09/part-00000-2b76f9cc-0710-45e4-9e33-98ad5808ee79-c000.snappy.parquet",
+      "name": "part-00000-2b76f9cc-0710-45e4-9e33-98ad5808ee79-c000.snappy.parquet",
+      "bytes": 8062,
+      "sha256": "9bf459b484a3d923df8522018d3778ca6a56208a4b119398010e85ba6ef4488c",
+      "rows": 5
+    },
+    {
+      "url": "https://datasets.uwf.edu/data/UWF-ZeekDataFall22/parquet/2022-10-09%20-%202022-10-16/part-00000-b2b625bc-5816-4586-b977-35f9ed4487fd-c000.snappy.parquet",
+      "name": "part-00000-b2b625bc-5816-4586-b977-35f9ed4487fd-c000.snappy.parquet",
+      "bytes": 9856,
+      "sha256": "74e7f6a4073fefefc40171c9011a7ee01d52da97be605d5ea81b332feef0f99e",
+      "rows": 39
+    },
+    {
+      "url": "https://datasets.uwf.edu/data/UWF-ZeekDataFall22/parquet/2022-10-16%20-%202022-10-23/part-00000-9aeb279c-81c6-4481-9b30-d35d4d194fea-c000.snappy.parquet",
+      "name": "part-00000-9aeb279c-81c6-4481-9b30-d35d4d194fea-c000.snappy.parquet",
+      "bytes": 9208,
+      "sha256": "72999bb46deffdd0dfb32f96d81588d440f24ffbeef19147909cf9fc6c32afc9",
+      "rows": 22
+    },
+    {
+      "url": "https://datasets.uwf.edu/data/UWF-ZeekDataFall22/parquet/2022-10-23%20-%202022-10-30/part-00000-23fdcfa3-9dd3-4c72-886c-e945bfcf92e1-c000.snappy.parquet",
+      "name": "part-00000-23fdcfa3-9dd3-4c72-886c-e945bfcf92e1-c000.snappy.parquet",
+      "bytes": 7834,
+      "sha256": "7dcbdf2812f9dc70c342f11a4af0182e725bb9f8b72eed9c20353979fdf308fd",
+      "rows": 5
+    }
+  ],
+  "raw_rows": 700340,
+  "raw_label_counts": {
+    "Persistence": 10,
+    "Resource Development": 275471,
+    "Execution": 30,
+    "Defense Evasion": 3064,
+    "Privilege Escalation": 3066,
+    "none": 350339,
+    "Command and Control": 17,
+    "Reconnaissance": 51492,
+    "Lateral Movement": 11,
+    "Discovery": 16819,
+    "Collection": 1,
+    "Initial Access": 19,
+    "Credential Access": 1
+  },
+  "uid_audit": {
+    "unique_nonnull_uid": 660373,
+    "rows_with_valid_uid_ts_label": 700340,
+    "conflicting_timestamp_uids": 0,
+    "conflicting_label_uids": 2931,
+    "excluded_conflicting_uids": 2931,
+    "clean_unique_uids": 657442
+  },
+  "clean_label_counts": {
+    "Persistence": 1,
+    "Initial Access": 15,
+    "Resource Development": 262388,
+    "Reconnaissance": 28656,
+    "none": 350339,
+    "Discovery": 16020,
+    "Execution": 8,
+    "Command and Control": 8,
+    "Lateral Movement": 6,
+    "Defense Evasion": 1
+  },
+  "eligible_counts": [
+    {
+      "split": "test",
+      "label": "Command and Control",
+      "n": 8
+    },
+    {
+      "split": "test",
+      "label": "Defense Evasion",
+      "n": 1
+    },
+    {
+      "split": "test",
+      "label": "Discovery",
+      "n": 16020
+    },
+    {
+      "split": "test",
+      "label": "Execution",
+      "n": 8
+    },
+    {
+      "split": "test",
+      "label": "Initial Access",
+      "n": 15
+    },
+    {
+      "split": "test",
+      "label": "Lateral Movement",
+      "n": 6
+    },
+    {
+      "split": "test",
+      "label": "Persistence",
+      "n": 1
+    },
+    {
+      "split": "test",
+      "label": "Reconnaissance",
+      "n": 28656
+    },
+    {
+      "split": "test",
+      "label": "Resource Development",
+      "n": 262388
+    },
+    {
+      "split": "test",
+      "label": "none",
+      "n": 66457
+    },
+    {
+      "split": "train",
+      "label": "none",
+      "n": 244961
+    },
+    {
+      "split": "validation",
+      "label": "none",
+      "n": 38921
+    }
+  ],
+  "sample_counts": {
+    "train": {
+      "none": 10000
+    },
+    "validation": {
+      "none": 5000
+    },
+    "test": {
+      "none": 10000,
+      "Reconnaissance": 10000,
+      "Discovery": 2500,
+      "Resource Development": 2500,
+      "Initial Access": 15,
+      "Command and Control": 8,
+      "Execution": 8,
+      "Lateral Movement": 6,
+      "Persistence": 1,
+      "Defense Evasion": 1
+    }
+  },
+  "dates": {
+    "train": [
+      "2021-12-17 13:00:47.632901907+00:00",
+      "2022-01-03 23:59:02.882910967+00:00"
+    ],
+    "validation": [
+      "2022-01-04 00:00:33.630623102+00:00",
+      "2022-01-05 23:59:51.383219004+00:00"
+    ],
+    "test_benign": [
+      "2022-01-06 00:01:22.133054972+00:00",
+      "2022-01-08 23:59:38.187129974+00:00"
+    ],
+    "test_attack": [
+      "2022-08-31 03:50:37.673314095+00:00",
+      "2022-10-20 21:55:17.791745901+00:00"
+    ]
+  },
+  "cutoffs_utc": [
+    "2022-01-04",
+    "2022-01-06"
+  ],
+  "feature_count": 17,
+  "preprocess_seconds": 0.11416851299998143,
+  "sklearn": "1.8.0",
+  "duckdb": "2.0.1",
+  "seed": 42,
+  "models": {
+    "OC-SVM": {
+      "threshold": 76.88508956561473,
+      "validation_fpr": 0.05,
+      "accuracy": 0.3691041974519749,
+      "precision": 0.0498812351543943,
+      "recall": 0.0027927388789148215,
+      "f1": 0.005289339462250488,
+      "auroc": 0.8003860529290511,
+      "average_precision": 0.7491510678463972,
+      "fpr": 0.08,
+      "tn": 9200,
+      "fp": 800,
+      "fn": 14997,
+      "tp": 42,
+      "recall_by_tactic": {
+        "Command and Control": {
+          "support": 8,
+          "recall": 0.25
+        },
+        "Defense Evasion": {
+          "support": 1,
+          "recall": 0.0
+        },
+        "Discovery": {
+          "support": 2500,
+          "recall": 0.002
+        },
+        "Execution": {
+          "support": 8,
+          "recall": 0.875
+        },
+        "Initial Access": {
+          "support": 15,
+          "recall": 0.2
+        },
+        "Lateral Movement": {
+          "support": 6,
+          "recall": 0.0
+        },
+        "Persistence": {
+          "support": 1,
+          "recall": 0.0
+        },
+        "Reconnaissance": {
+          "support": 10000,
+          "recall": 0.0023
+        },
+        "Resource Development": {
+          "support": 2500,
+          "recall": 0.0008
+        }
+      },
+      "fit_seconds": 0.26638212799991834,
+      "score_seconds": 0.4848670349999793
+    },
+    "Autoencoder": {
+      "threshold": 5.723458521578726,
+      "validation_fpr": 0.05,
+      "accuracy": 0.3849994009345421,
+      "precision": 0.08139534883720931,
+      "recall": 0.0023272823990956844,
+      "f1": 0.0045251793910401445,
+      "auroc": 0.8487399727375491,
+      "average_precision": 0.7753734505709913,
+      "fpr": 0.0395,
+      "tn": 9605,
+      "fp": 395,
+      "fn": 15004,
+      "tp": 35,
+      "recall_by_tactic": {
+        "Command and Control": {
+          "support": 8,
+          "recall": 0.25
+        },
+        "Defense Evasion": {
+          "support": 1,
+          "recall": 0.0
+        },
+        "Discovery": {
+          "support": 2500,
+          "recall": 0.002
+        },
+        "Execution": {
+          "support": 8,
+          "recall": 0.125
+        },
+        "Initial Access": {
+          "support": 15,
+          "recall": 0.13333333333333333
+        },
+        "Lateral Movement": {
+          "support": 6,
+          "recall": 0.0
+        },
+        "Persistence": {
+          "support": 1,
+          "recall": 0.0
+        },
+        "Reconnaissance": {
+          "support": 10000,
+          "recall": 0.0022
+        },
+        "Resource Development": {
+          "support": 2500,
+          "recall": 0.0012
+        }
+      },
+      "fit_seconds": 0.6178844290000143,
+      "score_seconds": 0.010427734000018063
+    }
+  }
+}
