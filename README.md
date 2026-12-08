@@ -308,3 +308,24 @@ https://doi.org/10.3390/electronics14183597
   doi     = {10.3390/electronics14183597}
 }
 ```
+
+## Group 2 – Research Extension
+
+**Contributor:** Manvinder Singh
+
+The research extension investigates whether models trained exclusively on normal network traffic can detect future cyberattacks without relying on labeled attack examples.
+
+Using the original UWF-ZeekData22 and UWF-ZeekDataFall22 datasets, the experiment compares One-Class SVM and an autoencoder using chronological training, calibration, and testing.
+
+The extension includes:
+
+- Complete Python implementation
+- Dataset download instructions and checksum verification
+- Experimental results and execution logs
+- Performance metrics and reproducibility instructions
+- Additional diagnostic and sensitivity experiments
+- Research findings, limitations, and future directions
+
+The extension is evaluated separately from the original supervised replication experiments.
+
+**[View the complete research extension and reproduction instructions](./extension/README.md)**
