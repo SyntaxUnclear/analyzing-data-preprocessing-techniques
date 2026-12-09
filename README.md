@@ -1,15 +1,70 @@
-This code is advanced upon from https://github.com/emmanuelwestra/analyzing-data-preprocessing-techniques as part of a project for a college final class project. 
+# Group 2 – Analysis of Data Preprocessing Techniques for Network Intrusion Detection
 
-Computers used by group members to run tests-
-- Lenovo Legion 7i
+**Course:** Artificial Intelligence, University of Arkansas at Little Rock  
+**Team:** Wesley Roller, Kaitlin Albey, Manvinder Singh  
+**Original research paper:** Bagui et al. (2025), [Analyzing Performance of Data Preprocessing Techniques on CPUs vs. GPUs with and Without the MapReduce Environment](https://doi.org/10.3390/electronics14183597).
 
+## Project overview
 
+Our project examines how different methods of preparing network traffic data affect the performance of a Support Vector Machine (SVM). We evaluated minimal preprocessing, Principal Component Analysis (PCA), and Linear Discriminant Analysis (LDA) using the two original UWF Zeek datasets. We compared our results with the published accuracy results, examined limitations of the paper and its reproducibility, and explored an additional anomaly-detection approach.
 
+The supervised reproduction framework used for this project was developed from the [upstream reproduction repository](https://github.com/emmanuelwestra/analyzing-data-preprocessing-techniques). The implementation and documentation inherited from that repository are preserved below, with the group's work and findings identified separately. Exact reproduction of GPU or distributed MapReduce timings was outside our available computing environment.
 
+## Individual contributions
 
+| Group member | Contribution |
+|---|---|
+| Wesley Roller | Conducted the supervised replication experiments, compared published and reproduced accuracy values, examined the effect of sample size and evaluated class-level performance and potential timestamp shortcuts. |
+| Kaitlin Albey | Conducted the corrected-protocol replication experiments, prepared the dataset manifest, compared accuracy and explained variance with the paper, and documented limitations encountered during full-data runs. |
+| Manvinder Singh | Developed and evaluated the benign-only chronological anomaly-detection extension using One-Class SVM and an autoencoder, including repeatability checks, score diagnostics, and a multi-label sensitivity analysis. |
 
+Wesley's replication used Windows with WSL and Spark. The group hardware inventory reported a Lenovo Legion 7i; the precise hardware and software configuration for individual replication runs should be recorded with their respective run manifests. The inherited reproduction framework includes Apple Silicon setup instructions. The extension uses a separate CPU-based Python 3.12 environment with DuckDB and scikit-learn and does not require Spark.
 
-# Zeek preprocessing study reproduction
+## Main findings from the group presentation
+
+| Experiment | Published or reference result | Group result |
+|---|---:|---:|
+| Wesley: Reconnaissance vs. benign, minimal preprocessing | 99.93% accuracy | 100% accuracy |
+| Wesley: Fall22, six-class LDA | 97.83% accuracy | 97.85% accuracy |
+| Wesley: Fall22, Reconnaissance, PCA with 5 components | 90.01% accuracy | 99.95% accuracy |
+| Wesley: accuracy comparisons within 1 percentage point | — | 42 of 53 |
+| Kaitlin: full Fall22 corrected-protocol comparisons | — | 23 comparisons; median absolute accuracy gap 0.01 percentage points; about 78% within one point |
+
+The group reproduced many of the published accuracy results, but PCA was less consistent. High aggregate accuracy did not necessarily mean reliable detection of rare attacks: Wesley's Fall22 six-class LDA experiment had zero recall for Defense Evasion and Privilege Escalation, despite 97.85% overall accuracy. Kaitlin also observed a missed class in her ZeekData22 multiclass SVM experiment. Full-data ZeekData22 LDA did not complete in Kaitlin's corrected-protocol experiments because of Spark errors. The smaller development run should not be presented as a completed full-data result.
+
+The members' replication procedures differed, so their results are reported separately and should not be pooled. These are the results reported during the final presentation; the original run artifacts and configurations are the supporting evidence for their respective experiments.
+
+### Research extension results
+
+The extension investigates whether learning only from earlier benign traffic can detect later attacks while controlling false alerts. Models and thresholds were frozen before testing.
+
+| Dataset | Model | Attack recall | Benign false alert rate | AUROC |
+|---|---|---:|---:|---:|
+| UWF-ZeekData22 | One-Class SVM | 97.77% | 4.55% | 99.14% |
+| UWF-ZeekData22 | Autoencoder | 97.69% | 5.07% | 99.48% |
+| UWF-ZeekDataFall22 | One-Class SVM | 0.28% | 8.00% | 80.04% |
+| UWF-ZeekDataFall22 | Autoencoder | 0.23% | 3.95% | 84.87% |
+
+The strong primary-dataset performance did not carry over to the separate Fall22 experiment at the chosen operating thresholds. Restoring 2,931 previously excluded multi-label attack connection IDs in a separate sensitivity run did not resolve the low recall. These findings highlight why accuracy or AUROC alone is insufficient for assessing practical intrusion detection. The experiment uses one chronological split and seed per dataset; benign and malicious test traffic were collected in different periods. It is not a production-ready detector or a cross-dataset transfer evaluation.
+
+## Repository guide
+
+| Location | Contents |
+|---|---|
+| [data/uwf_urls_2022.txt](data/uwf_urls_2022.txt) | Exact 2022 source dataset URLs |
+| [src/zeek_repro/](src/zeek_repro/) | Supervised reproduction framework for SVM, PCA, and LDA |
+| [tests/](tests/) | Tests for the supervised reproduction framework |
+| [PAPER_INCONSISTENCIES.md](PAPER_INCONSISTENCIES.md) | Audit of inconsistencies and assumptions in the original paper |
+| [extension/README.md](extension/README.md) | Individual extension methodology, findings, limitations, and reproduction instructions |
+| [extension/metrics.csv](extension/metrics.csv) | Measured extension results |
+| [extension/verification/](extension/verification/) | Repeat-run evidence and additional Fall22 diagnostic and sensitivity analysis |
+| [extension/check_results.py](extension/check_results.py) | Offline consistency check for saved extension evidence |
+
+The supervised framework and the anomaly-detection extension use different experimental protocols. Their metrics are not directly comparable. For details of the inherited supervised reproduction framework, see the instructions below.
+
+---
+
+## Zeek preprocessing study reproduction
 
 This repository reproduces, on a local CPU, the SVM experiments from Bagui et al.
 (2025) using the original UWF-ZeekData22 and UWF-ZeekDataFall22 Parquet files. The
@@ -18,8 +73,8 @@ then add PCA, and finally LDA. Every run writes its configuration, software and
 hardware metadata, metrics, timings, variance, confusion matrices, and figures.
 
 The implementation does **not** claim to reproduce the paper's NVIDIA GPU or
-distributed Hadoop/MapReduce timings. This repository targets an Apple Silicon Mac
-and labels all timings as local CPU measurements.
+distributed Hadoop/MapReduce timings. The inherited reproduction framework targets an Apple Silicon Mac
+and labels its timings as local CPU measurements.
 
 The paper contains contradictory statements, apparent table and caption errors, and
 method details that cannot be recovered from the publication. See
@@ -37,11 +92,11 @@ The supplied 2024 and 2025 UWF datasets are intentionally excluded because they 
 not used in the base paper. They can support a later external-validity study without
 changing this reproduction's baseline.
 
-Download every URL listed in `data/uwf_urls.txt` with GNU Wget:
+Download every URL listed in `data/uwf_urls_2022.txt` with GNU Wget:
 
 ```bash
 wget --continue \
-  --input-file=data/uwf_urls.txt \
+  --input-file=data/uwf_urls_2022.txt \
   --directory-prefix=data/raw \
   --no-host-directories \
   --cut-dirs=1
@@ -59,7 +114,7 @@ when this validation fails.
 
 ## Environment
 
-The supported environment is:
+The inherited supervised reproduction framework documents the following supported environment:
 
 - macOS on Apple Silicon (CPU only)
 - Python 3.11
