@@ -1,3 +1,14 @@
+This code is advanced upon from https://github.com/emmanuelwestra/analyzing-data-preprocessing-techniques as part of a project for a college final class project. 
+
+Computers used by group members to run tests-
+- Lenovo Legion 7i
+
+
+
+
+
+
+
 # Zeek preprocessing study reproduction
 
 This repository reproduces, on a local CPU, the SVM experiments from Bagui et al.
