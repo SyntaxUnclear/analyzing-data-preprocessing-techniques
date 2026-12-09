@@ -1,0 +1,158 @@
+--- a/src/zeek_repro/cli.py
++++ b/src/zeek_repro/cli.py
+@@ -40,6 +40,11 @@
+     run_parser.add_argument("--minimal-scaling", choices=("scaled", "unscaled"))
+     run_parser.add_argument("--diagnostic-sweep", action="store_true")
+     run_parser.add_argument("--sensitivity-run", action="store_true")
++    run_parser.add_argument(
++        "--drop-time-features",
++        action="store_true",
++        help="exclude the ts and datetime columns from the model features",
++    )
+ 
+     report_parser = commands.add_parser("report", help="rebuild figures from a completed run")
+     report_parser.add_argument("--run-dir", type=Path, required=True)
+@@ -83,6 +88,8 @@
+             conflicts.append("--svm-threshold")
+         if args.minimal_scaling not in (None, "scaled"):
+             conflicts.append("--minimal-scaling")
++        if args.drop_time_features:
++            conflicts.append("--drop-time-features")
+         if conflicts:
+             argument_parser.error(
+                 "paper-compatible overrides require --sensitivity-run: " + ", ".join(conflicts)
+@@ -111,6 +118,7 @@
+         minimal_scaling=args.minimal_scaling,
+         diagnostic_sweep=args.diagnostic_sweep,
+         sensitivity_run=args.sensitivity_run,
++        drop_time_features=args.drop_time_features,
+     )
+     from .reporting import build_report
+     from .runner import run_experiments
+--- a/src/zeek_repro/config.py
++++ b/src/zeek_repro/config.py
+@@ -106,6 +106,7 @@
+     minimal_scaling: str | None = None
+     diagnostic_sweep: bool = False
+     sensitivity_run: bool = False
++    drop_time_features: bool = False
+ 
+     def protocol(self) -> dict:
+         """Resolve immutable, serializable settings for the selected study track."""
+@@ -137,6 +138,7 @@
+                 "method": self.method,
+                 "seed": self.seed,
+                 "sensitivity_run": self.sensitivity_run,
++                "drop_time_features": self.drop_time_features,
+             }
+         )
+         return defaults
+--- a/src/zeek_repro/preprocessing.py
++++ b/src/zeek_repro/preprocessing.py
+@@ -13,7 +13,7 @@
+     seconds: float
+ 
+ 
+-def _feature_frame(df, feature_policy: str):
++def _feature_frame(df, feature_policy: str, drop_columns: tuple = ()):
+     from pyspark.sql import functions as F
+     from pyspark.sql.types import BooleanType, NumericType, StringType, TimestampType
+ 
+@@ -22,6 +22,7 @@
+         dropped.update({"community_id", "src_ip_zeek", "dest_ip_zeek"})
+     elif feature_policy == "hashed-ips":
+         dropped.add("community_id")
++    dropped.update(drop_columns)
+     categorical: list[str] = []
+     numeric: list[str] = []
+     result = df
+@@ -50,6 +51,7 @@
+     fit_on_all: bool = False,
+     feature_policy: str = "legacy-ordinal",
+     scale: bool = True,
++    drop_columns: tuple = (),
+ ) -> PreparedData:
+     from time import perf_counter
+ 
+@@ -64,8 +66,8 @@
+     )
+ 
+     started = perf_counter()
+-    train_values, numeric, categorical = _feature_frame(train, feature_policy)
+-    test_values, _, _ = _feature_frame(test, feature_policy)
++    train_values, numeric, categorical = _feature_frame(train, feature_policy, drop_columns)
++    test_values, _, _ = _feature_frame(test, feature_policy, drop_columns)
+     fit_frame = train_values.unionByName(test_values) if fit_on_all else train_values
+ 
+     numeric_imputed = [f"{name}__imputed" for name in numeric]
+@@ -144,6 +146,7 @@
+         "unseen_test_categories": unseen_category_counts,
+         "hashing": hash_metadata,
+         "feature_policy": feature_policy,
++        "dropped_columns": list(drop_columns),
+         "feature_dimension": feature_dimension,
+         "scaling": "z-score (withMean=True, withStd=True)" if scale else "none",
+         "fit_scope": "train+test" if fit_on_all else "train-only",
+--- a/src/zeek_repro/runner.py
++++ b/src/zeek_repro/runner.py
+@@ -29,6 +29,8 @@
+ from .metrics import evaluate_spark_predictions
+ from .preprocessing import apply_pca, fit_preprocessor
+ 
++TIME_FEATURES = ("ts", "datetime")
++
+ 
+ def _write_csv(path: Path, rows: list[dict]) -> None:
+     if not rows:
+@@ -184,7 +186,7 @@
+         if problems:
+             raise RuntimeError("Full run refused because inventory validation failed: " + "; ".join(problems))
+ 
+-    run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + f"-{config.stage}-{config.profile}-{config.method}"
++    run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + f"-{config.stage}-{config.profile}-{config.method}" + ("-notime" if config.drop_time_features else "")
+     final_run_dir = config.output_root / run_id
+     run_dir = config.output_root / f"{run_id}.incomplete"
+     (run_dir / "confusion_matrices").mkdir(parents=True, exist_ok=False)
+@@ -251,6 +253,7 @@
+                         fit_on_all=protocol["preprocessing_fit_scope"] == "train+test",
+                         feature_policy=protocol["feature_policy"],
+                         scale=scale,
++                        drop_columns=TIME_FEATURES if protocol["drop_time_features"] else (),
+                     )
+                     preprocessing_metadata.append(
+                         {
+--- a/scripts/run.sh
++++ b/scripts/run.sh
+@@ -10,6 +10,10 @@
+ #                model. Use these runs for the CPU timing tables.
+ #   dev-paper    The timed dev runs for the paper-compatible protocol only (the one
+ #                the paper's timing tables can be compared against).
++#   no-time      ZeekData22, paper-compatible protocol, with the ts and datetime columns
++#                left out of the features. One fit per model (about 5 minutes).
++#   no-time-corrected  Same test under the corrected protocol, which also drops the
++#                ID and IP columns (about 25 minutes).
+ #   full-fall22  Every UWF-ZeekDataFall22 row (the paper did not reduce this dataset),
+ #                paper-compatible protocol, one timed fit per model.
+ #
+@@ -76,12 +80,20 @@
+ 	run_one dev-paper-fall22 --stage all --profile development \
+ 		--method paper-compatible --dataset UWF-ZeekDataFall22
+ 	;;
++no-time)
++	run_one no-time-paper-zeek22 --stage all --profile development --method paper-compatible \
++		--dataset UWF-ZeekData22 --repetitions 1 --no-warmup --drop-time-features --sensitivity-run
++	;;
++no-time-corrected)
++	run_one no-time-corrected-zeek22 --stage all --profile development --method corrected \
++		--dataset UWF-ZeekData22 --repetitions 1 --no-warmup --drop-time-features
++	;;
+ full-fall22)
+ 	run_one full-fall22-paper --stage all --profile full --method paper-compatible \
+ 		--dataset UWF-ZeekDataFall22 --repetitions 1 --no-warmup
+ 	;;
+ *)
+-	sed -n '2,18p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
++	sed -n '2,22p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+ 	exit 2
+ 	;;
+ esac

@@ -1,0 +1,26 @@
+paper_table,preprocessing,task,k,benign_share_pct,accuracy_pct,fpr_pct,auroc_pct,implied_attack_recall_pct,rebuilt_accuracy_pct,rebuilt_minus_published
+11,PCA,Defense Evasion,2,99.13,99.14,0.0,50.0,0.0,99.13,-0.01
+11,PCA,Defense Evasion,3,99.13,99.14,0.0,50.0,0.0,99.13,-0.01
+11,PCA,Defense Evasion,5,99.13,100.0,0.0,100.0,100.0,100.0,0.0
+11,PCA,Defense Evasion,10,99.13,100.0,0.0,100.0,100.0,100.0,0.0
+11,PCA,Discovery,2,95.42,97.44,2.68,98.65,99.98,97.44,0.0
+11,PCA,Discovery,3,95.42,98.5,1.57,99.18,99.93,98.5,0.0
+11,PCA,Discovery,5,95.42,99.55,0.47,99.73,99.93,99.55,0.0
+11,PCA,Discovery,10,95.42,99.99,0.001,99.99,99.98,100.0,0.01
+11,PCA,Privilege Escalation,2,99.13,99.14,0.0,50.0,0.0,99.13,-0.01
+11,PCA,Privilege Escalation,3,99.13,99.14,0.0,50.0,0.0,99.13,-0.01
+11,PCA,Privilege Escalation,5,99.13,100.0,0.0,100.0,100.0,100.0,0.0
+11,PCA,Privilege Escalation,10,99.13,100.0,0.0,100.0,100.0,100.0,0.0
+11,PCA,Reconnaissance,2,87.19,87.27,0.0,50.0,0.0,87.19,-0.08
+11,PCA,Reconnaissance,3,87.19,92.69,2.72,79.24,61.2,92.66,-0.03
+11,PCA,Reconnaissance,5,87.19,90.01,0.02,60.79,21.6,89.94,-0.07
+11,PCA,Reconnaissance,10,87.19,99.98,0.02,99.98,99.98,99.98,0.0
+11,PCA,Resource Development,2,55.98,98.23,0.004,98.42,96.84,98.61,0.38
+11,PCA,Resource Development,3,55.98,99.64,0.59,99.67,99.93,99.64,0.0
+11,PCA,Resource Development,5,55.98,99.95,0.06,99.95,99.96,99.95,0.0
+11,PCA,Resource Development,10,55.98,99.93,0.09,99.93,99.95,99.93,0.0
+13,LDA,Defense Evasion,1,99.13,100.0,0.0,100.0,100.0,100.0,0.0
+13,LDA,Discovery,1,95.42,100.0,0.0,100.0,100.0,100.0,0.0
+13,LDA,Privilege Escalation,1,99.13,100.0,0.0,100.0,100.0,100.0,0.0
+13,LDA,Reconnaissance,1,87.19,100.0,0.0,100.0,100.0,100.0,0.0
+13,LDA,Resource Development,1,55.98,100.0,0.0,100.0,100.0,100.0,0.0

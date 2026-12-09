@@ -1,0 +1,45 @@
+dataset,model,tactic,attack_rows_scored,attack_rows_in_dataset,recall_pct_preset_threshold,recall_pct_at_1pct_false_alarms,recall_pct_at_5pct_false_alarms,auroc_pct,benign_false_alarm_pct_preset_threshold,fit_rows,fit_seconds,scoring_seconds_per_100k_rows,validation_rows,heldout_benign_rows,features
+UWF-ZeekData22,One-class SVM,Reconnaissance,100856,9278722,53.69,54.96,97.3,98.05,0.71,20000,0.09,0.548,20000,86409,33
+UWF-ZeekData22,One-class SVM,Discovery,2086,2086,98.37,98.37,100.0,99.64,0.71,20000,0.09,0.548,20000,86409,33
+UWF-ZeekData22,One-class SVM,Credential Access,31,31,100.0,100.0,100.0,99.92,0.71,20000,0.09,0.548,20000,86409,33
+UWF-ZeekData22,One-class SVM,Privilege Escalation,13,13,100.0,100.0,100.0,99.99,0.71,20000,0.09,0.548,20000,86409,33
+UWF-ZeekData22,One-class SVM,Exfiltration,7,7,100.0,100.0,100.0,100.0,0.71,20000,0.09,0.548,20000,86409,33
+UWF-ZeekData22,One-class SVM,Lateral Movement,4,4,100.0,100.0,100.0,100.0,0.71,20000,0.09,0.548,20000,86409,33
+UWF-ZeekData22,One-class SVM,Resource Development,3,3,100.0,100.0,100.0,100.0,0.71,20000,0.09,0.548,20000,86409,33
+UWF-ZeekData22,One-class SVM,Defense Evasion,1,1,100.0,100.0,100.0,100.0,0.71,20000,0.09,0.548,20000,86409,33
+UWF-ZeekData22,One-class SVM,Initial Access,1,1,100.0,100.0,100.0,100.0,0.71,20000,0.09,0.548,20000,86409,33
+UWF-ZeekData22,One-class SVM,Persistence,1,1,100.0,100.0,100.0,100.0,0.71,20000,0.09,0.548,20000,86409,33
+UWF-ZeekData22,Autoencoder,Reconnaissance,100856,9278722,31.56,32.3,98.89,98.67,0.82,80000,0.92,0.017,20000,86409,33
+UWF-ZeekData22,Autoencoder,Discovery,2086,2086,98.9,98.95,100.0,99.8,0.82,80000,0.92,0.017,20000,86409,33
+UWF-ZeekData22,Autoencoder,Credential Access,31,31,90.32,90.32,100.0,99.71,0.82,80000,0.92,0.017,20000,86409,33
+UWF-ZeekData22,Autoencoder,Privilege Escalation,13,13,100.0,100.0,100.0,99.89,0.82,80000,0.92,0.017,20000,86409,33
+UWF-ZeekData22,Autoencoder,Exfiltration,7,7,100.0,100.0,100.0,99.87,0.82,80000,0.92,0.017,20000,86409,33
+UWF-ZeekData22,Autoencoder,Lateral Movement,4,4,100.0,100.0,100.0,99.91,0.82,80000,0.92,0.017,20000,86409,33
+UWF-ZeekData22,Autoencoder,Resource Development,3,3,100.0,100.0,100.0,99.88,0.82,80000,0.92,0.017,20000,86409,33
+UWF-ZeekData22,Autoencoder,Defense Evasion,1,1,100.0,100.0,100.0,100.0,0.82,80000,0.92,0.017,20000,86409,33
+UWF-ZeekData22,Autoencoder,Initial Access,1,1,100.0,100.0,100.0,100.0,0.82,80000,0.92,0.017,20000,86409,33
+UWF-ZeekData22,Autoencoder,Persistence,1,1,100.0,100.0,100.0,100.0,0.82,80000,0.92,0.017,20000,86409,33
+UWF-ZeekDataFall22,One-class SVM,Resource Development,137736,275471,100.0,0.0,100.0,97.72,28.4,20000,0.1,0.559,20000,100000,24
+UWF-ZeekDataFall22,One-class SVM,Reconnaissance,51492,51492,99.99,0.0,4.27,83.52,28.4,20000,0.1,0.559,20000,100000,24
+UWF-ZeekDataFall22,One-class SVM,Discovery,16819,16819,100.0,0.0,41.44,94.97,28.4,20000,0.1,0.559,20000,100000,24
+UWF-ZeekDataFall22,One-class SVM,Privilege Escalation,3066,3066,100.0,0.0,0.36,81.06,28.4,20000,0.1,0.559,20000,100000,24
+UWF-ZeekDataFall22,One-class SVM,Defense Evasion,3064,3064,100.0,0.0,0.29,81.05,28.4,20000,0.1,0.559,20000,100000,24
+UWF-ZeekDataFall22,One-class SVM,Execution,30,30,100.0,0.0,100.0,97.98,28.4,20000,0.1,0.559,20000,100000,24
+UWF-ZeekDataFall22,One-class SVM,Initial Access,19,19,100.0,0.0,100.0,98.36,28.4,20000,0.1,0.559,20000,100000,24
+UWF-ZeekDataFall22,One-class SVM,Command and Control,17,17,100.0,0.0,100.0,98.36,28.4,20000,0.1,0.559,20000,100000,24
+UWF-ZeekDataFall22,One-class SVM,Lateral Movement,11,11,100.0,0.0,100.0,98.36,28.4,20000,0.1,0.559,20000,100000,24
+UWF-ZeekDataFall22,One-class SVM,Persistence,10,10,100.0,0.0,100.0,98.36,28.4,20000,0.1,0.559,20000,100000,24
+UWF-ZeekDataFall22,One-class SVM,Collection,1,1,100.0,0.0,0.0,81.15,28.4,20000,0.1,0.559,20000,100000,24
+UWF-ZeekDataFall22,One-class SVM,Credential Access,1,1,100.0,0.0,0.0,81.15,28.4,20000,0.1,0.559,20000,100000,24
+UWF-ZeekDataFall22,Autoencoder,Resource Development,137736,275471,100.0,0.1,97.05,97.4,29.13,80000,1.65,0.014,20000,100000,24
+UWF-ZeekDataFall22,Autoencoder,Reconnaissance,51492,51492,99.99,0.31,9.8,79.72,29.13,80000,1.65,0.014,20000,100000,24
+UWF-ZeekDataFall22,Autoencoder,Discovery,16819,16819,100.0,0.75,89.2,96.44,29.13,80000,1.65,0.014,20000,100000,24
+UWF-ZeekDataFall22,Autoencoder,Privilege Escalation,3066,3066,100.0,0.2,0.23,75.88,29.13,80000,1.65,0.014,20000,100000,24
+UWF-ZeekDataFall22,Autoencoder,Defense Evasion,3064,3064,100.0,0.16,0.16,75.86,29.13,80000,1.65,0.014,20000,100000,24
+UWF-ZeekDataFall22,Autoencoder,Execution,30,30,100.0,76.67,100.0,99.16,29.13,80000,1.65,0.014,20000,100000,24
+UWF-ZeekDataFall22,Autoencoder,Initial Access,19,19,100.0,100.0,100.0,99.91,29.13,80000,1.65,0.014,20000,100000,24
+UWF-ZeekDataFall22,Autoencoder,Command and Control,17,17,100.0,70.59,100.0,99.01,29.13,80000,1.65,0.014,20000,100000,24
+UWF-ZeekDataFall22,Autoencoder,Lateral Movement,11,11,100.0,100.0,100.0,99.85,29.13,80000,1.65,0.014,20000,100000,24
+UWF-ZeekDataFall22,Autoencoder,Persistence,10,10,100.0,80.0,100.0,99.56,29.13,80000,1.65,0.014,20000,100000,24
+UWF-ZeekDataFall22,Autoencoder,Collection,1,1,100.0,0.0,0.0,84.88,29.13,80000,1.65,0.014,20000,100000,24
+UWF-ZeekDataFall22,Autoencoder,Credential Access,1,1,100.0,0.0,0.0,84.88,29.13,80000,1.65,0.014,20000,100000,24

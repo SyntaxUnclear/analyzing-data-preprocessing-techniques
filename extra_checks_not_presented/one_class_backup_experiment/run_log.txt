@@ -1,0 +1,94 @@
+
+== UWF-ZeekData22
+  fit on benign 2021-12-17 to 2022-01-06: 80,000 rows
+  threshold from benign 2022-01-06 to 2022-01-10: 20,000 rows
+  held-out benign 2022-01-10 to 2022-01-17: 86,409 rows
+  attacks 2022-02-10 to 2022-02-19: 103,003 rows in 10 tactics
+  profile, fit period: 95.0% DNS, 2.9% TCP
+  profile, held-out week: 96.8% DNS, 0.9% TCP
+  profile, attacks: 5.3% DNS, 94.5% TCP
+  33 features; time columns and identifiers excluded
+
+  One-class SVM: fitted on 20,000 rows in 0.1 s; scoring 0.55 s per 100,000 rows
+    false-alarm rate on held-out benign at the preset threshold: 0.71% (target 1%)
+    false-alarm rate by day: Jan 10 0.6%, Jan 11 0.9%, Jan 12 0.7%, Jan 13 0.7%, Jan 14 0.6%, Jan 15 0.8%, Jan 16 0.8%, Jan 17 0.5%
+    tactic                       rows  recall, preset  recall at 1% FA  recall at 5% FA   AUROC
+    Reconnaissance            100,856          53.69%           54.96%           97.30%  98.05%
+    Discovery                   2,086          98.37%           98.37%          100.00%  99.64%
+    Credential Access              31         100.00%          100.00%          100.00%  99.92%  (too few rows to trust)
+    Privilege Escalation           13         100.00%          100.00%          100.00%  99.99%  (too few rows to trust)
+    Exfiltration                    7         100.00%          100.00%          100.00% 100.00%  (too few rows to trust)
+    Lateral Movement                4         100.00%          100.00%          100.00% 100.00%  (too few rows to trust)
+    Resource Development            3         100.00%          100.00%          100.00% 100.00%  (too few rows to trust)
+    Defense Evasion                 1         100.00%          100.00%          100.00% 100.00%  (too few rows to trust)
+    Initial Access                  1         100.00%          100.00%          100.00% 100.00%  (too few rows to trust)
+    Persistence                     1         100.00%          100.00%          100.00% 100.00%  (too few rows to trust)
+
+  Autoencoder: fitted on 80,000 rows in 0.9 s; scoring 0.02 s per 100,000 rows
+    false-alarm rate on held-out benign at the preset threshold: 0.82% (target 1%)
+    false-alarm rate by day: Jan 10 0.9%, Jan 11 1.0%, Jan 12 0.8%, Jan 13 0.7%, Jan 14 0.8%, Jan 15 0.8%, Jan 16 0.8%, Jan 17 0.5%
+    tactic                       rows  recall, preset  recall at 1% FA  recall at 5% FA   AUROC
+    Reconnaissance            100,856          31.56%           32.30%           98.89%  98.67%
+    Discovery                   2,086          98.90%           98.95%          100.00%  99.80%
+    Credential Access              31          90.32%           90.32%          100.00%  99.71%  (too few rows to trust)
+    Privilege Escalation           13         100.00%          100.00%          100.00%  99.89%  (too few rows to trust)
+    Exfiltration                    7         100.00%          100.00%          100.00%  99.87%  (too few rows to trust)
+    Lateral Movement                4         100.00%          100.00%          100.00%  99.91%  (too few rows to trust)
+    Resource Development            3         100.00%          100.00%          100.00%  99.88%  (too few rows to trust)
+    Defense Evasion                 1         100.00%          100.00%          100.00% 100.00%  (too few rows to trust)
+    Initial Access                  1         100.00%          100.00%          100.00% 100.00%  (too few rows to trust)
+    Persistence                     1         100.00%          100.00%          100.00% 100.00%  (too few rows to trust)
+
+  Comparison, benign split at random instead of by time (hides week-to-week change):
+    One-class SVM: false-alarm rate 1.14%
+    Autoencoder: false-alarm rate 1.13%
+
+== UWF-ZeekDataFall22
+  fit on benign 2021-12-17 to 2021-12-29: 80,000 rows
+  threshold from benign 2021-12-29 to 2022-01-01: 20,000 rows
+  held-out benign 2022-01-02 to 2022-01-08: 100,000 rows
+  attacks 2022-08-31 to 2022-10-23: 212,266 rows in 12 tactics
+  profile, fit period: 98.3% DNS, 0.0% TCP
+  profile, held-out week: 89.6% DNS, 7.4% TCP
+  profile, attacks: 23.1% DNS, 76.9% TCP
+  24 features; time columns and identifiers excluded
+
+  One-class SVM: fitted on 20,000 rows in 0.1 s; scoring 0.56 s per 100,000 rows
+    false-alarm rate on held-out benign at the preset threshold: 28.40% (target 1%)
+    false-alarm rate by day: Jan 02 1.1%, Jan 03 0.8%, Jan 04 21.5%, Jan 05 31.8%, Jan 06 51.9%, Jan 07 31.8%, Jan 08 32.0%
+    tactic                       rows  recall, preset  recall at 1% FA  recall at 5% FA   AUROC
+    Resource Development      137,736         100.00%            0.00%          100.00%  97.72%
+    Reconnaissance             51,492          99.99%            0.00%            4.27%  83.52%
+    Discovery                  16,819         100.00%            0.00%           41.44%  94.97%
+    Privilege Escalation        3,066         100.00%            0.00%            0.36%  81.06%
+    Defense Evasion             3,064         100.00%            0.00%            0.29%  81.05%
+    Execution                      30         100.00%            0.00%          100.00%  97.98%  (too few rows to trust)
+    Initial Access                 19         100.00%            0.00%          100.00%  98.36%  (too few rows to trust)
+    Command and Control            17         100.00%            0.00%          100.00%  98.36%  (too few rows to trust)
+    Lateral Movement               11         100.00%            0.00%          100.00%  98.36%  (too few rows to trust)
+    Persistence                    10         100.00%            0.00%          100.00%  98.36%  (too few rows to trust)
+    Collection                      1         100.00%            0.00%            0.00%  81.15%  (too few rows to trust)
+    Credential Access               1         100.00%            0.00%            0.00%  81.15%  (too few rows to trust)
+
+  Autoencoder: fitted on 80,000 rows in 1.7 s; scoring 0.01 s per 100,000 rows
+    false-alarm rate on held-out benign at the preset threshold: 29.13% (target 1%)
+    false-alarm rate by day: Jan 02 1.1%, Jan 03 0.9%, Jan 04 21.6%, Jan 05 33.2%, Jan 06 54.2%, Jan 07 31.9%, Jan 08 31.8%
+    tactic                       rows  recall, preset  recall at 1% FA  recall at 5% FA   AUROC
+    Resource Development      137,736         100.00%            0.10%           97.05%  97.40%
+    Reconnaissance             51,492          99.99%            0.31%            9.80%  79.72%
+    Discovery                  16,819         100.00%            0.75%           89.20%  96.44%
+    Privilege Escalation        3,066         100.00%            0.20%            0.23%  75.88%
+    Defense Evasion             3,064         100.00%            0.16%            0.16%  75.86%
+    Execution                      30         100.00%           76.67%          100.00%  99.16%  (too few rows to trust)
+    Initial Access                 19         100.00%          100.00%          100.00%  99.91%  (too few rows to trust)
+    Command and Control            17         100.00%           70.59%          100.00%  99.01%  (too few rows to trust)
+    Lateral Movement               11         100.00%          100.00%          100.00%  99.85%  (too few rows to trust)
+    Persistence                    10         100.00%           80.00%          100.00%  99.56%  (too few rows to trust)
+    Collection                      1         100.00%            0.00%            0.00%  84.88%  (too few rows to trust)
+    Credential Access               1         100.00%            0.00%            0.00%  84.88%  (too few rows to trust)
+
+  Comparison, benign split at random instead of by time (hides week-to-week change):
+    One-class SVM: false-alarm rate 0.97%
+    Autoencoder: false-alarm rate 1.01%
+
+Wrote reproduction_results/oneclass_extension/per_tactic.csv

@@ -1,0 +1,91 @@
+Checks on published values, Bagui et al. (2025), Electronics 14(18), 3597
+k = 0 means the row has no k (minimal preprocessing).
+
+CHECK 1. Is the published recall just the published accuracy?
+  Rows in Tables 5, 6, 8, 11, 13: 53. Recall equals accuracy in 51 of them.
+  Differs: Table 5, Multinomial, k=0: accuracy 99.94, recall 99.92
+  Differs: Table 6, Multinomial, k=5: accuracy 97.46, recall 97.43
+  Reading: support-weighted recall always equals accuracy, so this column does not
+  show the share of attacks that were caught.
+
+CHECK 2. Rows that match a model labelling every record benign.
+  If a binary model predicts benign for everything and p is the benign share, then
+  accuracy = p, weighted precision = p*p, weighted F1 = p*2p/(1+p), FPR = 0, and an
+  AUROC computed from the yes/no predictions is 50%.
+ paper_table            dataset preprocessing                 task  k  accuracy_pct  precision_pct  precision_if_all_benign  f_measure_pct  f_measure_if_all_benign  fpr_pct  auroc_pct  matches_formula_within_0.01
+           6     UWF-ZeekData22           PCA            Discovery  2         99.78          99.57                    99.56          99.67                    99.67      0.0      49.99                         True
+           6     UWF-ZeekData22           PCA            Discovery  3         99.98          99.57                    99.96          99.67                    99.97      0.0      49.99                        False
+           6     UWF-ZeekData22           PCA            Discovery  5         99.78          99.61                    99.56          99.67                    99.67      0.0      50.25                        False
+          11 UWF-ZeekDataFall22           PCA      Defense Evasion  2         99.14          98.28                    98.29          98.71                    98.71      0.0      50.00                         True
+          11 UWF-ZeekDataFall22           PCA      Defense Evasion  3         99.14          98.28                    98.29          98.71                    98.71      0.0      50.00                         True
+          11 UWF-ZeekDataFall22           PCA Privilege Escalation  2         99.14          98.28                    98.29          98.71                    98.71      0.0      50.00                         True
+          11 UWF-ZeekDataFall22           PCA Privilege Escalation  3         99.14          98.28                    98.29          98.71                    98.71      0.0      50.00                         True
+          11 UWF-ZeekDataFall22           PCA       Reconnaissance  2         87.27          76.17                    76.16          81.34                    81.34      0.0      50.00                         True
+  8 published rows have AUROC near 50% and FPR 0. In 6 of them the
+  published precision and F-measure equal the all-benign values to 0.01.
+
+CHECK 3. Does the published AUROC behave like (attack recall + benign recall) / 2?
+  If yes, attack recall = 2*AUROC - (1 - FPR). Test: rebuild accuracy from that recall,
+  the published FPR and the Figure 3 class counts, and compare with the published accuracy.
+ paper_table preprocessing                 task  k  benign_share_pct  accuracy_pct  fpr_pct  auroc_pct  implied_attack_recall_pct  rebuilt_accuracy_pct  rebuilt_minus_published
+          11           PCA      Defense Evasion  2             99.13         99.14    0.000      50.00                       0.00                 99.13                    -0.01
+          11           PCA      Defense Evasion  3             99.13         99.14    0.000      50.00                       0.00                 99.13                    -0.01
+          11           PCA      Defense Evasion  5             99.13        100.00    0.000     100.00                     100.00                100.00                     0.00
+          11           PCA      Defense Evasion 10             99.13        100.00    0.000     100.00                     100.00                100.00                     0.00
+          11           PCA            Discovery  2             95.42         97.44    2.680      98.65                      99.98                 97.44                     0.00
+          11           PCA            Discovery  3             95.42         98.50    1.570      99.18                      99.93                 98.50                     0.00
+          11           PCA            Discovery  5             95.42         99.55    0.470      99.73                      99.93                 99.55                     0.00
+          11           PCA            Discovery 10             95.42         99.99    0.001      99.99                      99.98                100.00                     0.01
+          11           PCA Privilege Escalation  2             99.13         99.14    0.000      50.00                       0.00                 99.13                    -0.01
+          11           PCA Privilege Escalation  3             99.13         99.14    0.000      50.00                       0.00                 99.13                    -0.01
+          11           PCA Privilege Escalation  5             99.13        100.00    0.000     100.00                     100.00                100.00                     0.00
+          11           PCA Privilege Escalation 10             99.13        100.00    0.000     100.00                     100.00                100.00                     0.00
+          11           PCA       Reconnaissance  2             87.19         87.27    0.000      50.00                       0.00                 87.19                    -0.08
+          11           PCA       Reconnaissance  3             87.19         92.69    2.720      79.24                      61.20                 92.66                    -0.03
+          11           PCA       Reconnaissance  5             87.19         90.01    0.020      60.79                      21.60                 89.94                    -0.07
+          11           PCA       Reconnaissance 10             87.19         99.98    0.020      99.98                      99.98                 99.98                     0.00
+          11           PCA Resource Development  2             55.98         98.23    0.004      98.42                      96.84                 98.61                     0.38
+          11           PCA Resource Development  3             55.98         99.64    0.590      99.67                      99.93                 99.64                     0.00
+          11           PCA Resource Development  5             55.98         99.95    0.060      99.95                      99.96                 99.95                     0.00
+          11           PCA Resource Development 10             55.98         99.93    0.090      99.93                      99.95                 99.93                     0.00
+          13           LDA      Defense Evasion  1             99.13        100.00    0.000     100.00                     100.00                100.00                     0.00
+          13           LDA            Discovery  1             95.42        100.00    0.000     100.00                     100.00                100.00                     0.00
+          13           LDA Privilege Escalation  1             99.13        100.00    0.000     100.00                     100.00                100.00                     0.00
+          13           LDA       Reconnaissance  1             87.19        100.00    0.000     100.00                     100.00                100.00                     0.00
+          13           LDA Resource Development  1             55.98        100.00    0.000     100.00                     100.00                100.00                     0.00
+  25 Fall22 binary rows. Rebuilt accuracy is within 0.38 points of the published value
+  in every row (mean difference 0.02).
+  The same formula on UWF-ZeekData22 Discovery with PCA (Table 6) gives an implied attack
+    recall of 0.00% at k=2 (published accuracy 99.78%, AUROC 49.99%)
+    recall of 0.00% at k=3 (published accuracy 99.98%, AUROC 49.99%)
+    recall of 0.50% at k=5 (published accuracy 99.78%, AUROC 50.25%)
+    recall of 90.28% at k=10 (published accuracy 99.98%, AUROC 95.14%)
+
+CHECK 4. GPU time against CPU time, and end-to-end totals, Tables 15 to 22.
+ paper_table            dataset      preprocessing  rows  training_ratio_min  training_ratio_max  mean_preprocessing  mean_cpu_training  mean_cpu_total  mean_gpu_total
+          15     UWF-ZeekData22            minimal     3                1.75                1.89               56.15             164.35          221.00          148.42
+          16     UWF-ZeekData22                PCA    12                1.64                2.00              107.98             258.46          366.88          247.96
+          17     UWF-ZeekData22                LDA     4                1.43                1.71              123.43              24.09          147.84          138.90
+          18     UWF-ZeekData22 LDA with MapReduce     4                1.34                1.82              134.76              24.51          159.60          150.40
+          19 UWF-ZeekDataFall22            minimal     6                1.60                1.80               36.22             214.18          251.02          165.62
+          20 UWF-ZeekDataFall22                PCA    24                1.26                1.80               60.12             303.69          364.24          275.39
+          21 UWF-ZeekDataFall22                LDA     9                2.00                2.00               94.44              37.42          132.26          113.34
+          22 UWF-ZeekDataFall22 LDA with MapReduce     9                2.00                2.00              123.30              51.88          175.58          149.44
+  Tables 21 and 22 (Fall22 LDA): CPU/GPU training ratio is between 1.998 and 2.002 in all 18 rows.
+  Tables 15 to 20: the ratio ranges from 1.264 to 2.0 over 53 rows.
+  Table 20, k=10, Discovery and Defense Evasion share four of five timing values:
+           task  preprocessing_seconds  cpu_training_seconds  gpu_training_seconds  cpu_testing_seconds  gpu_testing_seconds
+Defense Evasion                  48.82                114.01                 78.90                 0.31                  0.2
+      Discovery                  48.82                114.01                 76.32                 0.31                  0.2
+  LDA against minimal preprocessing, same task, CPU (LDA k=1):
+    UWF-ZeekData22, Discovery: training 102.19 -> 18.65 s (5.5x faster); preprocessing 60.04 -> 89.1 s (1.5x slower); total 162.69 -> 108.02 s
+    UWF-ZeekData22, Multinomial: training 280.82 -> 30.59 s (9.2x faster); preprocessing 60.55 -> 117.83 s (1.9x slower); total 341.97 -> 148.71 s
+    UWF-ZeekData22, Reconnaissance: training 110.04 -> 23.28 s (4.7x faster); preprocessing 47.85 -> 167.97 s (3.5x slower); total 158.34 -> 191.65 s
+    UWF-ZeekDataFall22, Defense Evasion: training 77.36 -> 13.49 s (5.7x faster); preprocessing 35.39 -> 67.2 s (1.9x slower); total 113.35 -> 80.96 s
+    UWF-ZeekDataFall22, Discovery: training 74.46 -> 13.05 s (5.7x faster); preprocessing 34.75 -> 66.82 s (1.9x slower); total 109.66 -> 80.13 s
+    UWF-ZeekDataFall22, Multinomial: training 734.6 -> 86.02 s (8.5x faster); preprocessing 40.91 -> 85.97 s (2.1x slower); total 776.52 -> 172.54 s
+    UWF-ZeekDataFall22, Privilege Escalation: training 72.3 -> 11.47 s (6.3x faster); preprocessing 36.03 -> 66.19 s (1.8x slower); total 108.82 -> 77.92 s
+    UWF-ZeekDataFall22, Reconnaissance: training 143.06 -> 38.33 s (3.7x faster); preprocessing 38.26 -> 69.28 s (1.8x slower); total 181.82 -> 107.86 s
+    UWF-ZeekDataFall22, Resource Development: training 183.3 -> 12.19 s (15.0x faster); preprocessing 31.99 -> 91.94 s (2.9x slower); total 215.92 -> 104.36 s
+  Fall22 LDA preprocessing was slower with MapReduce in 8 of 9 rows (Table 22 against Table 21).
+

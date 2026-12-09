@@ -1,0 +1,16 @@
+CHECK A. UWF-ZeekDataFall22, Defense Evasion against Privilege Escalation
+  Defense Evasion: 3,064 rows, 2,895 distinct connection ids (uid)
+    label_technique: {'T1548': 3061, 'T1112': 3}
+    protocol: {'udp': 3059, 'tcp': 5}   service: {'dns': 3061, None: 3}
+    rows on destination port 53: 3,061
+  Privilege Escalation: 3,066 rows, 2,897 distinct connection ids (uid)
+    label_technique: {'Duplicate': 3066}
+    protocol: {'udp': 3059, 'tcp': 7}   service: {'dns': 3061, None: 5}
+    rows on destination port 53: 3,061
+  connection ids that carry both labels: 2,894
+
+CHECK B. SVM fits that stopped at the iteration limit (model_diagnostics.jsonl)
+  zeek22_paper_capped_timed: maxIter 10; 38 of 38 fitted SVMs used every allowed iteration
+  fall22_paper_full: maxIter 10; 84 of 101 fitted SVMs used every allowed iteration
+  fall22_paper_capped_timed: maxIter 10; 85 of 101 fitted SVMs used every allowed iteration
+  (A multinomial model is several one-vs-rest SVMs, so it counts once per class.)

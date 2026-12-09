@@ -1,0 +1,9 @@
+paper_table,dataset,preprocessing,task,k,accuracy_pct,precision_pct,precision_if_all_benign,f_measure_pct,f_measure_if_all_benign,fpr_pct,auroc_pct,matches_formula_within_0.01
+6,UWF-ZeekData22,PCA,Discovery,2,99.78,99.57,99.56,99.67,99.67,0.0,49.99,True
+6,UWF-ZeekData22,PCA,Discovery,3,99.98,99.57,99.96,99.67,99.97,0.0,49.99,False
+6,UWF-ZeekData22,PCA,Discovery,5,99.78,99.61,99.56,99.67,99.67,0.0,50.25,False
+11,UWF-ZeekDataFall22,PCA,Defense Evasion,2,99.14,98.28,98.29,98.71,98.71,0.0,50.0,True
+11,UWF-ZeekDataFall22,PCA,Defense Evasion,3,99.14,98.28,98.29,98.71,98.71,0.0,50.0,True
+11,UWF-ZeekDataFall22,PCA,Privilege Escalation,2,99.14,98.28,98.29,98.71,98.71,0.0,50.0,True
+11,UWF-ZeekDataFall22,PCA,Privilege Escalation,3,99.14,98.28,98.29,98.71,98.71,0.0,50.0,True
+11,UWF-ZeekDataFall22,PCA,Reconnaissance,2,87.27,76.17,76.16,81.34,81.34,0.0,50.0,True

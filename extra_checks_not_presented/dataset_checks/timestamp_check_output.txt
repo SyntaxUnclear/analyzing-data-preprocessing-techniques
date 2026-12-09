@@ -1,0 +1,64 @@
+Output of scripts/timestamp_check.py (reviewed_code/scripts/timestamp_check.py).
+Re-run December 8, 2026 on the same 21 Parquet files. Diagnostic only: scikit-learn linear SVM, up to 100,000 rows per class, 70:30 split, seed 42.
+
+== UWF-ZeekData22: labels by weekly file
+  2021-12-17 to 2021-12-19: benign only     428,724 rows
+  2021-12-19 to 2021-12-26: benign only   1,757,069 rows
+  2021-12-26 to 2022-01-02: benign only   1,757,998 rows
+  2022-01-02 to 2022-01-09: benign only   2,403,853 rows
+  2022-01-09 to 2022-01-16: benign only   2,579,855 rows
+  2022-01-16 to 2022-01-17: benign only     354,100 rows
+  2022-02-10 to 2022-02-12: attacks only  9,280,806 rows
+  2022-02-17 to 2022-02-19: attacks only         63 rows
+  last benign record: 2022-01-17   first attack record: 2022-02-10   gap: 24 days
+
+  UWF-ZeekData22, Reconnaissance vs. benign: 100,887 benign + 100,856 attack rows, 70:30 split
+    all features       accuracy 100.00%   attack recall 100.00%   false-positive rate  0.00%
+    timestamp only     accuracy 100.00%   attack recall 100.00%   false-positive rate  0.00%
+    no timestamp       accuracy  96.44%   attack recall  94.23%   false-positive rate  1.35%
+
+  UWF-ZeekData22, Discovery vs. benign: 100,887 benign + 2,086 attack rows, 70:30 split
+    all features       accuracy 100.00%   attack recall 100.00%   false-positive rate  0.00%
+    timestamp only     accuracy 100.00%   attack recall 100.00%   false-positive rate  0.00%
+    no timestamp       accuracy  99.93%   attack recall  99.36%   false-positive rate  0.06%
+
+== UWF-ZeekDataFall22: labels by weekly file
+  2021-12-17 to 2021-12-18: benign only      20,745 rows
+  2021-12-19 to 2021-12-25: benign only      97,807 rows
+  2021-12-26 to 2022-01-01: benign only      98,290 rows
+  2022-01-02 to 2022-01-08: benign only     133,497 rows
+  2022-08-31 to 2022-09-03: attacks only     47,227 rows
+  2022-09-04 to 2022-09-06: attacks only      1,762 rows
+  2022-09-14 to 2022-09-15: attacks only     16,871 rows
+  2022-09-18 to 2022-09-21: attacks only    284,004 rows
+  2022-09-25 to 2022-09-28: attacks only         66 rows
+  2022-10-04 to 2022-10-05: attacks only          5 rows
+  2022-10-11 to 2022-10-12: attacks only         39 rows
+  2022-10-18 to 2022-10-20: attacks only         22 rows
+  2022-10-23 to 2022-10-23: attacks only          5 rows
+  last benign record: 2022-01-08   first attack record: 2022-08-31   gap: 234 days
+
+  UWF-ZeekDataFall22, Reconnaissance vs. benign: 116,780 benign + 51,492 attack rows, 70:30 split
+    all features       accuracy 100.00%   attack recall 100.00%   false-positive rate  0.00%
+    timestamp only     accuracy 100.00%   attack recall 100.00%   false-positive rate  0.00%
+    no timestamp       accuracy  97.86%   attack recall  95.92%   false-positive rate  1.29%
+
+  UWF-ZeekDataFall22, Discovery vs. benign: 116,780 benign + 16,819 attack rows, 70:30 split
+    all features       accuracy 100.00%   attack recall 100.00%   false-positive rate  0.00%
+    timestamp only     accuracy 100.00%   attack recall 100.00%   false-positive rate  0.00%
+    no timestamp       accuracy  98.89%   attack recall  99.62%   false-positive rate  1.21%
+
+  UWF-ZeekDataFall22, Defense Evasion vs. benign: 116,780 benign + 3,064 attack rows, 70:30 split
+    all features       accuracy 100.00%   attack recall 100.00%   false-positive rate  0.00%
+    timestamp only     accuracy 100.00%   attack recall 100.00%   false-positive rate  0.00%
+    no timestamp       accuracy  99.89%   attack recall  96.52%   false-positive rate  0.02%
+
+  UWF-ZeekDataFall22, Privilege Escalation vs. benign: 116,780 benign + 3,066 attack rows, 70:30 split
+    all features       accuracy 100.00%   attack recall 100.00%   false-positive rate  0.00%
+    timestamp only     accuracy 100.00%   attack recall 100.00%   false-positive rate  0.00%
+    no timestamp       accuracy  99.91%   attack recall  97.61%   false-positive rate  0.03%
+
+  UWF-ZeekDataFall22, Resource Development vs. benign: 116,780 benign + 137,736 attack rows, 70:30 split
+    all features       accuracy 100.00%   attack recall 100.00%   false-positive rate  0.00%
+    timestamp only     accuracy 100.00%   attack recall 100.00%   false-positive rate  0.00%
+    no timestamp       accuracy  99.58%   attack recall  99.96%   false-positive rate  0.86%
