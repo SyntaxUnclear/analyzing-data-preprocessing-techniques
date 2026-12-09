@@ -4,6 +4,9 @@ Snapshot of five `zeek-repro` runs made on one PC under WSL2 (CPU only, Spark lo
 mode, Python 3.11.18, PySpark 3.5.8, scikit-learn 1.5.2, seed 42). The live `results/`
 folder is ignored by Git, so the files teammates need are copied here.
 
+**Computer:** desktop PC, AMD Ryzen 9 9950X3D (16 cores, 32 threads), Windows with WSL2, 24 GB of memory given to WSL.
+CPU only, no GPU and no Hadoop cluster.
+
 ## Runs
 
 | Folder | Dataset | Protocol | Sample | Fits per model | Run id |
