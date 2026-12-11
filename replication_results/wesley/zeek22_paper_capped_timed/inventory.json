@@ -1,0 +1,70 @@
+[
+  {
+    "dataset": "UWF-ZeekData22",
+    "root": "data/raw/UWF-ZeekData22",
+    "files": 8,
+    "rows": 18562468,
+    "input_files": [
+      {
+        "path": "data/raw/UWF-ZeekData22/parquet/2021-12-12 - 2021-12-19/part-00000-7c2e9adb-5430-4792-a42b-10ff5bbd46e8-c000.snappy.parquet",
+        "bytes": 25872433,
+        "rows": 428724
+      },
+      {
+        "path": "data/raw/UWF-ZeekData22/parquet/2021-12-19 - 2021-12-26/part-00000-3f86626a-1225-47f9-a5a2-0170b737e404-c000.snappy.parquet",
+        "bytes": 109771100,
+        "rows": 1757069
+      },
+      {
+        "path": "data/raw/UWF-ZeekData22/parquet/2021-12-26 - 2022-01-02/part-00000-b1a9fc13-8068-4a5d-91b2-871438709e81-c000.snappy.parquet",
+        "bytes": 109929897,
+        "rows": 1757998
+      },
+      {
+        "path": "data/raw/UWF-ZeekData22/parquet/2022-01-02 - 2022-01-09/part-00000-26e9208e-7819-451b-b23f-2e47f6d1e834-c000.snappy.parquet",
+        "bytes": 145347005,
+        "rows": 2403853
+      },
+      {
+        "path": "data/raw/UWF-ZeekData22/parquet/2022-01-09 - 2022-01-16/part-00000-36240b61-b84f-4164-a873-d7973e652780-c000.snappy.parquet",
+        "bytes": 150286656,
+        "rows": 2579855
+      },
+      {
+        "path": "data/raw/UWF-ZeekData22/parquet/2022-01-16 - 2022-01-23/part-00000-cbf26680-106d-40e7-8278-60520afdbb0e-c000.snappy.parquet",
+        "bytes": 20598337,
+        "rows": 354100
+      },
+      {
+        "path": "data/raw/UWF-ZeekData22/parquet/2022-02-06 - 2022-02-13/part-00000-df678a79-4a73-452b-8e72-d624b2732f17-c000.snappy.parquet",
+        "bytes": 7013316,
+        "rows": 9280806
+      },
+      {
+        "path": "data/raw/UWF-ZeekData22/parquet/2022-02-13 - 2022-02-20/part-00000-1da06990-329c-4e38-913a-0f0aa39b388d-c000.snappy.parquet",
+        "bytes": 12257,
+        "rows": 63
+      }
+    ],
+    "counts": {
+      "none": 9281599,
+      "Reconnaissance": 9278722,
+      "Discovery": 2086,
+      "Credential Access": 31,
+      "Privilege Escalation": 13,
+      "Exfiltration": 7,
+      "Lateral Movement": 4,
+      "Resource Development": 3,
+      "Defense Evasion": 1,
+      "Initial Access": 1,
+      "Persistence": 1
+    },
+    "schemas": [
+      {
+        "files": 8,
+        "schema": "resp_pkts: int32\nservice: string\norig_ip_bytes: int32\nlocal_resp: bool\nmissed_bytes: int32\nproto: string\nduration: double\nconn_state: string\ndest_ip_zeek: string\norig_pkts: int32\ncommunity_id: string\nresp_ip_bytes: int32\ndest_port_zeek: int32\norig_bytes: int32\nlocal_orig: bool\ndatetime: timestamp[ns]\nhistory: string\nresp_bytes: int32\nuid: string\nsrc_port_zeek: int32\nts: double\nsrc_ip_zeek: string\nlabel_tactic: string\n-- schema metadata --\norg.apache.spark.version: '3.2.1'\norg.apache.spark.sql.parquet.row.metadata: '{\"type\":\"struct\",\"fields\":[{\"' + 1567"
+      }
+    ],
+    "problems": []
+  }
+]

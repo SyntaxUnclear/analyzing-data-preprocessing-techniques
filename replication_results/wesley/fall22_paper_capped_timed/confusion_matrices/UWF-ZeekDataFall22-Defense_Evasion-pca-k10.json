@@ -1,0 +1,49 @@
+{
+  "identity": {
+    "dataset": "UWF-ZeekDataFall22",
+    "task": "Defense_Evasion",
+    "task_kind": "binary",
+    "method": "paper-compatible",
+    "profile": "development",
+    "preprocessing": "pca",
+    "k": 10,
+    "engine": "spark",
+    "execution_mode": "local-spark",
+    "accelerator": "cpu",
+    "distributed": false
+  },
+  "label_mapping": {
+    "none": 0.0,
+    "Defense Evasion": 1.0
+  },
+  "matrix": [
+    [
+      30168,
+      0
+    ],
+    [
+      0,
+      913
+    ]
+  ],
+  "per_class": [
+    {
+      "label": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "support": 30168,
+      "predicted_support": 30168
+    },
+    {
+      "label": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "support": 913,
+      "predicted_support": 913
+    }
+  ]
+}

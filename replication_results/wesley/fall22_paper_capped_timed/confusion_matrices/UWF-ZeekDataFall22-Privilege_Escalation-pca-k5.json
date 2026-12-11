@@ -1,0 +1,49 @@
+{
+  "identity": {
+    "dataset": "UWF-ZeekDataFall22",
+    "task": "Privilege_Escalation",
+    "task_kind": "binary",
+    "method": "paper-compatible",
+    "profile": "development",
+    "preprocessing": "pca",
+    "k": 5,
+    "engine": "spark",
+    "execution_mode": "local-spark",
+    "accelerator": "cpu",
+    "distributed": false
+  },
+  "label_mapping": {
+    "none": 0.0,
+    "Privilege Escalation": 1.0
+  },
+  "matrix": [
+    [
+      30168,
+      0
+    ],
+    [
+      0,
+      932
+    ]
+  ],
+  "per_class": [
+    {
+      "label": 0.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "support": 30168,
+      "predicted_support": 30168
+    },
+    {
+      "label": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "support": 932,
+      "predicted_support": 932
+    }
+  ]
+}

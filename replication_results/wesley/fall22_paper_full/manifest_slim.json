@@ -1,0 +1,1095 @@
+{
+ "run_id": "20261205T205643Z-all-full-paper-compatible",
+ "created_at": "2026-12-05T22:12:43.591684+00:00",
+ "config": {
+  "data_root": "data/raw",
+  "output_root": "results",
+  "stage": "all",
+  "profile": "full",
+  "method": "paper-compatible",
+  "datasets": [
+   "UWF-ZeekDataFall22"
+  ],
+  "seed": 42,
+  "development_cap": 100000,
+  "repetitions": 1,
+  "warmup": false,
+  "feature_policy": null,
+  "svm_max_iter": null,
+  "svm_threshold": null,
+  "minimal_scaling": null,
+  "diagnostic_sweep": false,
+  "sensitivity_run": false
+ },
+ "manifest_version": 2,
+ "protocol": {
+  "split_strategy": "paper-seeded",
+  "preprocessing_fit_scope": "train+test",
+  "feature_policy": "legacy-ordinal",
+  "svm_max_iter": 10,
+  "svm_threshold": 1e-05,
+  "minimal_scaling": "scaled",
+  "protocol_version": 2,
+  "method": "paper-compatible",
+  "seed": 42,
+  "sensitivity_run": false
+ },
+ "execution_mode": "local-spark",
+ "accelerator": "cpu",
+ "distributed": false,
+ "hardware": {
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "machine": "x86_64"
+ },
+ "software": {
+  "python": "3.11.18 (main, Dec  1 2026, 15:54:26) [Clang 23.1.3 ]",
+  "pyspark": "3.5.8",
+  "numpy": "1.26.4",
+  "pandas": "2.2.3",
+  "pyarrow": "17.0.0",
+  "scikit-learn": "1.5.2",
+  "matplotlib": "3.9.2",
+  "seaborn": "0.13.2"
+ },
+ "git_revision": "97024bdcafd73adaa304537fdce2b6c0b98a8a8a",
+ "preprocessing": [
+  {
+   "dataset": "UWF-ZeekDataFall22",
+   "task": "Reconnaissance",
+   "stage": "minimal",
+   "sampling": {
+    "policy": "full-eligible-data"
+   },
+   "train_class_counts": {
+    "none": 245407,
+    "Reconnaissance": 36191
+   },
+   "test_class_counts": {
+    "none": 104932,
+    "Reconnaissance": 15301
+   },
+   "numeric_features": [
+    "duration",
+    "src_port_zeek",
+    "dest_port_zeek",
+    "local_orig",
+    "local_resp",
+    "missed_bytes",
+    "orig_bytes",
+    "orig_ip_bytes",
+    "orig_pkts",
+    "resp_bytes",
+    "resp_ip_bytes",
+    "resp_pkts",
+    "ts",
+    "datetime"
+   ],
+   "categorical_features": [
+    "community_id",
+    "conn_state",
+    "history",
+    "src_ip_zeek",
+    "dest_ip_zeek",
+    "proto",
+    "service"
+   ],
+   "unseen_test_categories": {},
+   "hashing": {},
+   "feature_policy": "legacy-ordinal",
+   "feature_dimension": 21,
+   "scaling": "z-score (withMean=True, withStd=True)",
+   "fit_scope": "train+test",
+   "string_index_mapping_sizes": {
+    "community_id": 111545,
+    "conn_state": 10,
+    "history": 59,
+    "src_ip_zeek": 47,
+    "dest_ip_zeek": 69,
+    "proto": 3,
+    "service": 14
+   }
+  },
+  {
+   "dataset": "UWF-ZeekDataFall22",
+   "task": "Reconnaissance",
+   "stage": "pca",
+   "sampling": {
+    "policy": "full-eligible-data"
+   },
+   "train_class_counts": {
+    "none": 245407,
+    "Reconnaissance": 36191
+   },
+   "test_class_counts": {
+    "none": 104932,
+    "Reconnaissance": 15301
+   },
+   "numeric_features": [
+    "duration",
+    "src_port_zeek",
+    "dest_port_zeek",
+    "local_orig",
+    "local_resp",
+    "missed_bytes",
+    "orig_bytes",
+    "orig_ip_bytes",
+    "orig_pkts",
+    "resp_bytes",
+    "resp_ip_bytes",
+    "resp_pkts",
+    "ts",
+    "datetime"
+   ],
+   "categorical_features": [
+    "community_id",
+    "conn_state",
+    "history",
+    "src_ip_zeek",
+    "dest_ip_zeek",
+    "proto",
+    "service"
+   ],
+   "unseen_test_categories": {},
+   "hashing": {},
+   "feature_policy": "legacy-ordinal",
+   "feature_dimension": 21,
+   "scaling": "z-score (withMean=True, withStd=True)",
+   "fit_scope": "train+test",
+   "string_index_mapping_sizes": {
+    "community_id": 111545,
+    "conn_state": 10,
+    "history": 59,
+    "src_ip_zeek": 47,
+    "dest_ip_zeek": 69,
+    "proto": 3,
+    "service": 14
+   }
+  },
+  {
+   "dataset": "UWF-ZeekDataFall22",
+   "task": "Reconnaissance",
+   "stage": "lda",
+   "sampling": {
+    "policy": "full-eligible-data"
+   },
+   "train_class_counts": {
+    "none": 245407,
+    "Reconnaissance": 36191
+   },
+   "test_class_counts": {
+    "none": 104932,
+    "Reconnaissance": 15301
+   },
+   "numeric_features": [
+    "duration",
+    "src_port_zeek",
+    "dest_port_zeek",
+    "local_orig",
+    "local_resp",
+    "missed_bytes",
+    "orig_bytes",
+    "orig_ip_bytes",
+    "orig_pkts",
+    "resp_bytes",
+    "resp_ip_bytes",
+    "resp_pkts",
+    "ts",
+    "datetime"
+   ],
+   "categorical_features": [
+    "community_id",
+    "conn_state",
+    "history",
+    "src_ip_zeek",
+    "dest_ip_zeek",
+    "proto",
+    "service"
+   ],
+   "unseen_test_categories": {},
+   "hashing": {},
+   "feature_policy": "legacy-ordinal",
+   "feature_dimension": 21,
+   "scaling": "z-score (withMean=True, withStd=True)",
+   "fit_scope": "train+test",
+   "string_index_mapping_sizes": {
+    "community_id": 111545,
+    "conn_state": 10,
+    "history": 59,
+    "src_ip_zeek": 47,
+    "dest_ip_zeek": 69,
+    "proto": 3,
+    "service": 14
+   }
+  },
+  {
+   "dataset": "UWF-ZeekDataFall22",
+   "task": "Discovery",
+   "stage": "minimal",
+   "sampling": {
+    "policy": "full-eligible-data"
+   },
+   "train_class_counts": {
+    "none": 245407,
+    "Discovery": 11724
+   },
+   "test_class_counts": {
+    "none": 104932,
+    "Discovery": 5095
+   },
+   "numeric_features": [
+    "duration",
+    "src_port_zeek",
+    "dest_port_zeek",
+    "local_orig",
+    "local_resp",
+    "missed_bytes",
+    "orig_bytes",
+    "orig_ip_bytes",
+    "orig_pkts",
+    "resp_bytes",
+    "resp_ip_bytes",
+    "resp_pkts",
+    "ts",
+    "datetime"
+   ],
+   "categorical_features": [
+    "community_id",
+    "conn_state",
+    "history",
+    "src_ip_zeek",
+    "dest_ip_zeek",
+    "proto",
+    "service"
+   ],
+   "unseen_test_categories": {},
+   "hashing": {},
+   "feature_policy": "legacy-ordinal",
+   "feature_dimension": 21,
+   "scaling": "z-score (withMean=True, withStd=True)",
+   "fit_scope": "train+test",
+   "string_index_mapping_sizes": {
+    "community_id": 102274,
+    "conn_state": 10,
+    "history": 52,
+    "src_ip_zeek": 40,
+    "dest_ip_zeek": 66,
+    "proto": 3,
+    "service": 14
+   }
+  },
+  {
+   "dataset": "UWF-ZeekDataFall22",
+   "task": "Discovery",
+   "stage": "pca",
+   "sampling": {
+    "policy": "full-eligible-data"
+   },
+   "train_class_counts": {
+    "none": 245407,
+    "Discovery": 11724
+   },
+   "test_class_counts": {
+    "none": 104932,
+    "Discovery": 5095
+   },
+   "numeric_features": [
+    "duration",
+    "src_port_zeek",
+    "dest_port_zeek",
+    "local_orig",
+    "local_resp",
+    "missed_bytes",
+    "orig_bytes",
+    "orig_ip_bytes",
+    "orig_pkts",
+    "resp_bytes",
+    "resp_ip_bytes",
+    "resp_pkts",
+    "ts",
+    "datetime"
+   ],
+   "categorical_features": [
+    "community_id",
+    "conn_state",
+    "history",
+    "src_ip_zeek",
+    "dest_ip_zeek",
+    "proto",
+    "service"
+   ],
+   "unseen_test_categories": {},
+   "hashing": {},
+   "feature_policy": "legacy-ordinal",
+   "feature_dimension": 21,
+   "scaling": "z-score (withMean=True, withStd=True)",
+   "fit_scope": "train+test",
+   "string_index_mapping_sizes": {
+    "community_id": 102274,
+    "conn_state": 10,
+    "history": 52,
+    "src_ip_zeek": 40,
+    "dest_ip_zeek": 66,
+    "proto": 3,
+    "service": 14
+   }
+  },
+  {
+   "dataset": "UWF-ZeekDataFall22",
+   "task": "Discovery",
+   "stage": "lda",
+   "sampling": {
+    "policy": "full-eligible-data"
+   },
+   "train_class_counts": {
+    "none": 245407,
+    "Discovery": 11724
+   },
+   "test_class_counts": {
+    "none": 104932,
+    "Discovery": 5095
+   },
+   "numeric_features": [
+    "duration",
+    "src_port_zeek",
+    "dest_port_zeek",
+    "local_orig",
+    "local_resp",
+    "missed_bytes",
+    "orig_bytes",
+    "orig_ip_bytes",
+    "orig_pkts",
+    "resp_bytes",
+    "resp_ip_bytes",
+    "resp_pkts",
+    "ts",
+    "datetime"
+   ],
+   "categorical_features": [
+    "community_id",
+    "conn_state",
+    "history",
+    "src_ip_zeek",
+    "dest_ip_zeek",
+    "proto",
+    "service"
+   ],
+   "unseen_test_categories": {},
+   "hashing": {},
+   "feature_policy": "legacy-ordinal",
+   "feature_dimension": 21,
+   "scaling": "z-score (withMean=True, withStd=True)",
+   "fit_scope": "train+test",
+   "string_index_mapping_sizes": {
+    "community_id": 102274,
+    "conn_state": 10,
+    "history": 52,
+    "src_ip_zeek": 40,
+    "dest_ip_zeek": 66,
+    "proto": 3,
+    "service": 14
+   }
+  },
+  {
+   "dataset": "UWF-ZeekDataFall22",
+   "task": "Defense_Evasion",
+   "stage": "minimal",
+   "sampling": {
+    "policy": "full-eligible-data"
+   },
+   "train_class_counts": {
+    "none": 245407,
+    "Defense Evasion": 2151
+   },
+   "test_class_counts": {
+    "none": 104932,
+    "Defense Evasion": 913
+   },
+   "numeric_features": [
+    "duration",
+    "src_port_zeek",
+    "dest_port_zeek",
+    "local_orig",
+    "local_resp",
+    "missed_bytes",
+    "orig_bytes",
+    "orig_ip_bytes",
+    "orig_pkts",
+    "resp_bytes",
+    "resp_ip_bytes",
+    "resp_pkts",
+    "ts",
+    "datetime"
+   ],
+   "categorical_features": [
+    "community_id",
+    "conn_state",
+    "history",
+    "src_ip_zeek",
+    "dest_ip_zeek",
+    "proto",
+    "service"
+   ],
+   "unseen_test_categories": {},
+   "hashing": {},
+   "feature_policy": "legacy-ordinal",
+   "feature_dimension": 21,
+   "scaling": "z-score (withMean=True, withStd=True)",
+   "fit_scope": "train+test",
+   "string_index_mapping_sizes": {
+    "community_id": 89117,
+    "conn_state": 10,
+    "history": 55,
+    "src_ip_zeek": 40,
+    "dest_ip_zeek": 64,
+    "proto": 3,
+    "service": 6
+   }
+  },
+  {
+   "dataset": "UWF-ZeekDataFall22",
+   "task": "Defense_Evasion",
+   "stage": "pca",
+   "sampling": {
+    "policy": "full-eligible-data"
+   },
+   "train_class_counts": {
+    "none": 245407,
+    "Defense Evasion": 2151
+   },
+   "test_class_counts": {
+    "none": 104932,
+    "Defense Evasion": 913
+   },
+   "numeric_features": [
+    "duration",
+    "src_port_zeek",
+    "dest_port_zeek",
+    "local_orig",
+    "local_resp",
+    "missed_bytes",
+    "orig_bytes",
+    "orig_ip_bytes",
+    "orig_pkts",
+    "resp_bytes",
+    "resp_ip_bytes",
+    "resp_pkts",
+    "ts",
+    "datetime"
+   ],
+   "categorical_features": [
+    "community_id",
+    "conn_state",
+    "history",
+    "src_ip_zeek",
+    "dest_ip_zeek",
+    "proto",
+    "service"
+   ],
+   "unseen_test_categories": {},
+   "hashing": {},
+   "feature_policy": "legacy-ordinal",
+   "feature_dimension": 21,
+   "scaling": "z-score (withMean=True, withStd=True)",
+   "fit_scope": "train+test",
+   "string_index_mapping_sizes": {
+    "community_id": 89117,
+    "conn_state": 10,
+    "history": 55,
+    "src_ip_zeek": 40,
+    "dest_ip_zeek": 64,
+    "proto": 3,
+    "service": 6
+   }
+  },
+  {
+   "dataset": "UWF-ZeekDataFall22",
+   "task": "Defense_Evasion",
+   "stage": "lda",
+   "sampling": {
+    "policy": "full-eligible-data"
+   },
+   "train_class_counts": {
+    "none": 245407,
+    "Defense Evasion": 2151
+   },
+   "test_class_counts": {
+    "none": 104932,
+    "Defense Evasion": 913
+   },
+   "numeric_features": [
+    "duration",
+    "src_port_zeek",
+    "dest_port_zeek",
+    "local_orig",
+    "local_resp",
+    "missed_bytes",
+    "orig_bytes",
+    "orig_ip_bytes",
+    "orig_pkts",
+    "resp_bytes",
+    "resp_ip_bytes",
+    "resp_pkts",
+    "ts",
+    "datetime"
+   ],
+   "categorical_features": [
+    "community_id",
+    "conn_state",
+    "history",
+    "src_ip_zeek",
+    "dest_ip_zeek",
+    "proto",
+    "service"
+   ],
+   "unseen_test_categories": {},
+   "hashing": {},
+   "feature_policy": "legacy-ordinal",
+   "feature_dimension": 21,
+   "scaling": "z-score (withMean=True, withStd=True)",
+   "fit_scope": "train+test",
+   "string_index_mapping_sizes": {
+    "community_id": 89117,
+    "conn_state": 10,
+    "history": 55,
+    "src_ip_zeek": 40,
+    "dest_ip_zeek": 64,
+    "proto": 3,
+    "service": 6
+   }
+  },
+  {
+   "dataset": "UWF-ZeekDataFall22",
+   "task": "Privilege_Escalation",
+   "stage": "minimal",
+   "sampling": {
+    "policy": "full-eligible-data"
+   },
+   "train_class_counts": {
+    "none": 245407,
+    "Privilege Escalation": 2152
+   },
+   "test_class_counts": {
+    "none": 104932,
+    "Privilege Escalation": 914
+   },
+   "numeric_features": [
+    "duration",
+    "src_port_zeek",
+    "dest_port_zeek",
+    "local_orig",
+    "local_resp",
+    "missed_bytes",
+    "orig_bytes",
+    "orig_ip_bytes",
+    "orig_pkts",
+    "resp_bytes",
+    "resp_ip_bytes",
+    "resp_pkts",
+    "ts",
+    "datetime"
+   ],
+   "categorical_features": [
+    "community_id",
+    "conn_state",
+    "history",
+    "src_ip_zeek",
+    "dest_ip_zeek",
+    "proto",
+    "service"
+   ],
+   "unseen_test_categories": {},
+   "hashing": {},
+   "feature_policy": "legacy-ordinal",
+   "feature_dimension": 21,
+   "scaling": "z-score (withMean=True, withStd=True)",
+   "fit_scope": "train+test",
+   "string_index_mapping_sizes": {
+    "community_id": 89119,
+    "conn_state": 10,
+    "history": 55,
+    "src_ip_zeek": 40,
+    "dest_ip_zeek": 64,
+    "proto": 3,
+    "service": 6
+   }
+  },
+  {
+   "dataset": "UWF-ZeekDataFall22",
+   "task": "Privilege_Escalation",
+   "stage": "pca",
+   "sampling": {
+    "policy": "full-eligible-data"
+   },
+   "train_class_counts": {
+    "none": 245407,
+    "Privilege Escalation": 2152
+   },
+   "test_class_counts": {
+    "none": 104932,
+    "Privilege Escalation": 914
+   },
+   "numeric_features": [
+    "duration",
+    "src_port_zeek",
+    "dest_port_zeek",
+    "local_orig",
+    "local_resp",
+    "missed_bytes",
+    "orig_bytes",
+    "orig_ip_bytes",
+    "orig_pkts",
+    "resp_bytes",
+    "resp_ip_bytes",
+    "resp_pkts",
+    "ts",
+    "datetime"
+   ],
+   "categorical_features": [
+    "community_id",
+    "conn_state",
+    "history",
+    "src_ip_zeek",
+    "dest_ip_zeek",
+    "proto",
+    "service"
+   ],
+   "unseen_test_categories": {},
+   "hashing": {},
+   "feature_policy": "legacy-ordinal",
+   "feature_dimension": 21,
+   "scaling": "z-score (withMean=True, withStd=True)",
+   "fit_scope": "train+test",
+   "string_index_mapping_sizes": {
+    "community_id": 89119,
+    "conn_state": 10,
+    "history": 55,
+    "src_ip_zeek": 40,
+    "dest_ip_zeek": 64,
+    "proto": 3,
+    "service": 6
+   }
+  },
+  {
+   "dataset": "UWF-ZeekDataFall22",
+   "task": "Privilege_Escalation",
+   "stage": "lda",
+   "sampling": {
+    "policy": "full-eligible-data"
+   },
+   "train_class_counts": {
+    "none": 245407,
+    "Privilege Escalation": 2152
+   },
+   "test_class_counts": {
+    "none": 104932,
+    "Privilege Escalation": 914
+   },
+   "numeric_features": [
+    "duration",
+    "src_port_zeek",
+    "dest_port_zeek",
+    "local_orig",
+    "local_resp",
+    "missed_bytes",
+    "orig_bytes",
+    "orig_ip_bytes",
+    "orig_pkts",
+    "resp_bytes",
+    "resp_ip_bytes",
+    "resp_pkts",
+    "ts",
+    "datetime"
+   ],
+   "categorical_features": [
+    "community_id",
+    "conn_state",
+    "history",
+    "src_ip_zeek",
+    "dest_ip_zeek",
+    "proto",
+    "service"
+   ],
+   "unseen_test_categories": {},
+   "hashing": {},
+   "feature_policy": "legacy-ordinal",
+   "feature_dimension": 21,
+   "scaling": "z-score (withMean=True, withStd=True)",
+   "fit_scope": "train+test",
+   "string_index_mapping_sizes": {
+    "community_id": 89119,
+    "conn_state": 10,
+    "history": 55,
+    "src_ip_zeek": 40,
+    "dest_ip_zeek": 64,
+    "proto": 3,
+    "service": 6
+   }
+  },
+  {
+   "dataset": "UWF-ZeekDataFall22",
+   "task": "Resource_Development",
+   "stage": "minimal",
+   "sampling": {
+    "policy": "full-eligible-data"
+   },
+   "train_class_counts": {
+    "none": 245407,
+    "Resource Development": 193085
+   },
+   "test_class_counts": {
+    "none": 104932,
+    "Resource Development": 82386
+   },
+   "numeric_features": [
+    "duration",
+    "src_port_zeek",
+    "dest_port_zeek",
+    "local_orig",
+    "local_resp",
+    "missed_bytes",
+    "orig_bytes",
+    "orig_ip_bytes",
+    "orig_pkts",
+    "resp_bytes",
+    "resp_ip_bytes",
+    "resp_pkts",
+    "ts",
+    "datetime"
+   ],
+   "categorical_features": [
+    "community_id",
+    "conn_state",
+    "history",
+    "src_ip_zeek",
+    "dest_ip_zeek",
+    "proto",
+    "service"
+   ],
+   "unseen_test_categories": {},
+   "hashing": {},
+   "feature_policy": "legacy-ordinal",
+   "feature_dimension": 21,
+   "scaling": "z-score (withMean=True, withStd=True)",
+   "fit_scope": "train+test",
+   "string_index_mapping_sizes": {
+    "community_id": 348653,
+    "conn_state": 11,
+    "history": 71,
+    "src_ip_zeek": 41,
+    "dest_ip_zeek": 67,
+    "proto": 3,
+    "service": 12
+   }
+  },
+  {
+   "dataset": "UWF-ZeekDataFall22",
+   "task": "Resource_Development",
+   "stage": "pca",
+   "sampling": {
+    "policy": "full-eligible-data"
+   },
+   "train_class_counts": {
+    "none": 245407,
+    "Resource Development": 193085
+   },
+   "test_class_counts": {
+    "none": 104932,
+    "Resource Development": 82386
+   },
+   "numeric_features": [
+    "duration",
+    "src_port_zeek",
+    "dest_port_zeek",
+    "local_orig",
+    "local_resp",
+    "missed_bytes",
+    "orig_bytes",
+    "orig_ip_bytes",
+    "orig_pkts",
+    "resp_bytes",
+    "resp_ip_bytes",
+    "resp_pkts",
+    "ts",
+    "datetime"
+   ],
+   "categorical_features": [
+    "community_id",
+    "conn_state",
+    "history",
+    "src_ip_zeek",
+    "dest_ip_zeek",
+    "proto",
+    "service"
+   ],
+   "unseen_test_categories": {},
+   "hashing": {},
+   "feature_policy": "legacy-ordinal",
+   "feature_dimension": 21,
+   "scaling": "z-score (withMean=True, withStd=True)",
+   "fit_scope": "train+test",
+   "string_index_mapping_sizes": {
+    "community_id": 348653,
+    "conn_state": 11,
+    "history": 71,
+    "src_ip_zeek": 41,
+    "dest_ip_zeek": 67,
+    "proto": 3,
+    "service": 12
+   }
+  },
+  {
+   "dataset": "UWF-ZeekDataFall22",
+   "task": "Resource_Development",
+   "stage": "lda",
+   "sampling": {
+    "policy": "full-eligible-data"
+   },
+   "train_class_counts": {
+    "none": 245407,
+    "Resource Development": 193085
+   },
+   "test_class_counts": {
+    "none": 104932,
+    "Resource Development": 82386
+   },
+   "numeric_features": [
+    "duration",
+    "src_port_zeek",
+    "dest_port_zeek",
+    "local_orig",
+    "local_resp",
+    "missed_bytes",
+    "orig_bytes",
+    "orig_ip_bytes",
+    "orig_pkts",
+    "resp_bytes",
+    "resp_ip_bytes",
+    "resp_pkts",
+    "ts",
+    "datetime"
+   ],
+   "categorical_features": [
+    "community_id",
+    "conn_state",
+    "history",
+    "src_ip_zeek",
+    "dest_ip_zeek",
+    "proto",
+    "service"
+   ],
+   "unseen_test_categories": {},
+   "hashing": {},
+   "feature_policy": "legacy-ordinal",
+   "feature_dimension": 21,
+   "scaling": "z-score (withMean=True, withStd=True)",
+   "fit_scope": "train+test",
+   "string_index_mapping_sizes": {
+    "community_id": 348653,
+    "conn_state": 11,
+    "history": 71,
+    "src_ip_zeek": 41,
+    "dest_ip_zeek": 67,
+    "proto": 3,
+    "service": 12
+   }
+  },
+  {
+   "dataset": "UWF-ZeekDataFall22",
+   "task": "Multinomial",
+   "stage": "minimal",
+   "sampling": {
+    "policy": "full-eligible-data"
+   },
+   "train_class_counts": {
+    "none": 245407,
+    "Reconnaissance": 36022,
+    "Resource Development": 193115,
+    "Defense Evasion": 2170,
+    "Privilege Escalation": 2161,
+    "Discovery": 11726
+   },
+   "test_class_counts": {
+    "none": 104932,
+    "Reconnaissance": 15470,
+    "Resource Development": 82356,
+    "Defense Evasion": 894,
+    "Privilege Escalation": 905,
+    "Discovery": 5093
+   },
+   "numeric_features": [
+    "duration",
+    "src_port_zeek",
+    "dest_port_zeek",
+    "local_orig",
+    "local_resp",
+    "missed_bytes",
+    "orig_bytes",
+    "orig_ip_bytes",
+    "orig_pkts",
+    "resp_bytes",
+    "resp_ip_bytes",
+    "resp_pkts",
+    "ts",
+    "datetime"
+   ],
+   "categorical_features": [
+    "community_id",
+    "conn_state",
+    "history",
+    "src_ip_zeek",
+    "dest_ip_zeek",
+    "proto",
+    "service"
+   ],
+   "unseen_test_categories": {},
+   "hashing": {},
+   "feature_policy": "legacy-ordinal",
+   "feature_dimension": 21,
+   "scaling": "z-score (withMean=True, withStd=True)",
+   "fit_scope": "train+test",
+   "string_index_mapping_sizes": {
+    "community_id": 392840,
+    "conn_state": 11,
+    "history": 81,
+    "src_ip_zeek": 50,
+    "dest_ip_zeek": 77,
+    "proto": 3,
+    "service": 18
+   }
+  },
+  {
+   "dataset": "UWF-ZeekDataFall22",
+   "task": "Multinomial",
+   "stage": "pca",
+   "sampling": {
+    "policy": "full-eligible-data"
+   },
+   "train_class_counts": {
+    "none": 245407,
+    "Reconnaissance": 36022,
+    "Resource Development": 193115,
+    "Defense Evasion": 2170,
+    "Privilege Escalation": 2161,
+    "Discovery": 11726
+   },
+   "test_class_counts": {
+    "none": 104932,
+    "Reconnaissance": 15470,
+    "Resource Development": 82356,
+    "Defense Evasion": 894,
+    "Privilege Escalation": 905,
+    "Discovery": 5093
+   },
+   "numeric_features": [
+    "duration",
+    "src_port_zeek",
+    "dest_port_zeek",
+    "local_orig",
+    "local_resp",
+    "missed_bytes",
+    "orig_bytes",
+    "orig_ip_bytes",
+    "orig_pkts",
+    "resp_bytes",
+    "resp_ip_bytes",
+    "resp_pkts",
+    "ts",
+    "datetime"
+   ],
+   "categorical_features": [
+    "community_id",
+    "conn_state",
+    "history",
+    "src_ip_zeek",
+    "dest_ip_zeek",
+    "proto",
+    "service"
+   ],
+   "unseen_test_categories": {},
+   "hashing": {},
+   "feature_policy": "legacy-ordinal",
+   "feature_dimension": 21,
+   "scaling": "z-score (withMean=True, withStd=True)",
+   "fit_scope": "train+test",
+   "string_index_mapping_sizes": {
+    "community_id": 392840,
+    "conn_state": 11,
+    "history": 81,
+    "src_ip_zeek": 50,
+    "dest_ip_zeek": 77,
+    "proto": 3,
+    "service": 18
+   }
+  },
+  {
+   "dataset": "UWF-ZeekDataFall22",
+   "task": "Multinomial",
+   "stage": "lda",
+   "sampling": {
+    "policy": "full-eligible-data"
+   },
+   "train_class_counts": {
+    "none": 245407,
+    "Reconnaissance": 36022,
+    "Resource Development": 193115,
+    "Defense Evasion": 2170,
+    "Privilege Escalation": 2161,
+    "Discovery": 11726
+   },
+   "test_class_counts": {
+    "none": 104932,
+    "Reconnaissance": 15470,
+    "Resource Development": 82356,
+    "Defense Evasion": 894,
+    "Privilege Escalation": 905,
+    "Discovery": 5093
+   },
+   "numeric_features": [
+    "duration",
+    "src_port_zeek",
+    "dest_port_zeek",
+    "local_orig",
+    "local_resp",
+    "missed_bytes",
+    "orig_bytes",
+    "orig_ip_bytes",
+    "orig_pkts",
+    "resp_bytes",
+    "resp_ip_bytes",
+    "resp_pkts",
+    "ts",
+    "datetime"
+   ],
+   "categorical_features": [
+    "community_id",
+    "conn_state",
+    "history",
+    "src_ip_zeek",
+    "dest_ip_zeek",
+    "proto",
+    "service"
+   ],
+   "unseen_test_categories": {},
+   "hashing": {},
+   "feature_policy": "legacy-ordinal",
+   "feature_dimension": 21,
+   "scaling": "z-score (withMean=True, withStd=True)",
+   "fit_scope": "train+test",
+   "string_index_mapping_sizes": {
+    "community_id": 392840,
+    "conn_state": 11,
+    "history": 81,
+    "src_ip_zeek": 50,
+    "dest_ip_zeek": 77,
+    "proto": 3,
+    "service": 18
+   }
+  }
+ ],
+ "limitations": [
+  "CPU-only local run; no CUDA, RAPIDS, or distributed MapReduce measurements.",
+  "Paper-compatible settings are an interpretation because original code was not published.",
+  "Absolute timings are not compared with the paper unless hardware, sample size, and timing boundaries match."
+ ],
+ "note": "Slim copy: per-column string index label lists removed (the full manifest is up to 143 MB)."
+}

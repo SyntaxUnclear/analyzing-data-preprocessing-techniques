@@ -1,0 +1,97 @@
+[
+  {
+    "dataset": "UWF-ZeekDataFall22",
+    "root": "data/raw/UWF-ZeekDataFall22",
+    "files": 13,
+    "rows": 700340,
+    "input_files": [
+      {
+        "path": "data/raw/UWF-ZeekDataFall22/parquet/2021-12-12 - 2021-12-19/part-00000-d512890f-d1e9-49d5-a136-f87f0183cb4d-c000.snappy.parquet",
+        "bytes": 1415673,
+        "rows": 20745
+      },
+      {
+        "path": "data/raw/UWF-ZeekDataFall22/parquet/2021-12-19 - 2021-12-26/part-00000-d28b031b-bff1-4e16-853a-9b7d896627e7-c000.snappy.parquet",
+        "bytes": 6217059,
+        "rows": 97807
+      },
+      {
+        "path": "data/raw/UWF-ZeekDataFall22/parquet/2021-12-26 - 2022-01-02/part-00000-94d13437-ae00-4a8c-9f38-edd0196cfdee-c000.snappy.parquet",
+        "bytes": 6256209,
+        "rows": 98290
+      },
+      {
+        "path": "data/raw/UWF-ZeekDataFall22/parquet/2022-01-02 - 2022-01-09/part-00000-745e350a-da9e-4619-bd52-8cc23bb41ad5-c000.snappy.parquet",
+        "bytes": 9565381,
+        "rows": 133497
+      },
+      {
+        "path": "data/raw/UWF-ZeekDataFall22/parquet/2022-08-28 - 2022-09-04/part-00000-9a46dd05-4b06-4a39-a45b-5c8460b6c37b-c000.snappy.parquet",
+        "bytes": 2456553,
+        "rows": 47227
+      },
+      {
+        "path": "data/raw/UWF-ZeekDataFall22/parquet/2022-09-04 - 2022-09-11/part-00000-ea53b0e8-d346-44e3-9a87-1f60ac35c610-c000.snappy.parquet",
+        "bytes": 89702,
+        "rows": 1762
+      },
+      {
+        "path": "data/raw/UWF-ZeekDataFall22/parquet/2022-09-11 - 2022-09-18/part-00000-f9afaec0-242e-41e7-906d-a42681515d75-c000.snappy.parquet",
+        "bytes": 1065873,
+        "rows": 16871
+      },
+      {
+        "path": "data/raw/UWF-ZeekDataFall22/parquet/2022-09-18 - 2022-09-25/part-00000-9ac876be-c07d-4a18-878d-959efa26f484-c000.snappy.parquet",
+        "bytes": 17747459,
+        "rows": 284004
+      },
+      {
+        "path": "data/raw/UWF-ZeekDataFall22/parquet/2022-09-25 - 2022-10-02/part-00000-be6d0798-554d-4c7a-9fef-d4c07aa0ce19-c000.snappy.parquet",
+        "bytes": 13266,
+        "rows": 66
+      },
+      {
+        "path": "data/raw/UWF-ZeekDataFall22/parquet/2022-10-02 - 2022-10-09/part-00000-2b76f9cc-0710-45e4-9e33-98ad5808ee79-c000.snappy.parquet",
+        "bytes": 8062,
+        "rows": 5
+      },
+      {
+        "path": "data/raw/UWF-ZeekDataFall22/parquet/2022-10-09 - 2022-10-16/part-00000-b2b625bc-5816-4586-b977-35f9ed4487fd-c000.snappy.parquet",
+        "bytes": 9856,
+        "rows": 39
+      },
+      {
+        "path": "data/raw/UWF-ZeekDataFall22/parquet/2022-10-16 - 2022-10-23/part-00000-9aeb279c-81c6-4481-9b30-d35d4d194fea-c000.snappy.parquet",
+        "bytes": 9208,
+        "rows": 22
+      },
+      {
+        "path": "data/raw/UWF-ZeekDataFall22/parquet/2022-10-23 - 2022-10-30/part-00000-23fdcfa3-9dd3-4c72-886c-e945bfcf92e1-c000.snappy.parquet",
+        "bytes": 7834,
+        "rows": 5
+      }
+    ],
+    "counts": {
+      "none": 350339,
+      "Resource Development": 275471,
+      "Reconnaissance": 51492,
+      "Discovery": 16819,
+      "Privilege Escalation": 3066,
+      "Defense Evasion": 3064,
+      "Execution": 30,
+      "Initial Access": 19,
+      "Command and Control": 17,
+      "Lateral Movement": 11,
+      "Persistence": 10,
+      "Collection": 1,
+      "Credential Access": 1
+    },
+    "schemas": [
+      {
+        "files": 13,
+        "schema": "community_id: string\nconn_state: string\nduration: double\nhistory: string\nsrc_ip_zeek: string\nsrc_port_zeek: int64\ndest_ip_zeek: string\ndest_port_zeek: int64\nlocal_orig: bool\nlocal_resp: bool\nmissed_bytes: int64\norig_bytes: int64\norig_ip_bytes: int64\norig_pkts: int64\nproto: string\nresp_bytes: int64\nresp_ip_bytes: int64\nresp_pkts: int64\nservice: string\nts: double\nuid: string\ndatetime: timestamp[ns]\nlabel_tactic: string\nlabel_technique: string\nlabel_binary: string not null\n-- schema metadata --\norg.apache.spark.version: '3.3.0'\norg.apache.spark.sql.parquet.row.metadata: '{\"type\":\"struct\",\"fields\":[{\"' + 1684"
+      }
+    ],
+    "problems": []
+  }
+]
